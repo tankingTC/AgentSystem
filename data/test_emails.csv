@@ -1,0 +1,33 @@
+﻿id,recv_date,sender,subject,intent,n_todos,todos_json
+1,2026-11-05,hr@corp.com,关于调整冬季作息时间的通知,notice,0,[]
+2,2026-11-05,it@corp.com,系统本周六停机维护通知,notice,0,[]
+3,2026-11-05,admin@corp.com,办公楼消防演练通知,notice,0,[]
+4,2026-11-05,finance@corp.com,关于报销截止时间的通知,notice,0,[]
+5,2026-11-05,library@univ.edu,图书馆开放时间调整公告,notice,0,[]
+6,2026-11-05,hr@corp.com,年度体检安排通知,notice,0,[]
+7,2026-11-05,security@corp.com,加强门禁管理的通知,notice,0,[]
+8,2026-11-05,admin@corp.com,元旦放假安排通知,notice,0,[]
+9,2026-11-05,pm@corp.com,请提交项目周报,todo,1,"[{""task"": ""提交项目周报"", ""deadline_raw"": ""本周五17:00"", ""deadline_iso"": ""2026-11-06T17:00""}]"
+10,2026-11-05,leader@corp.com,修改方案第三版,todo,1,"[{""task"": ""修改方案并回传"", ""deadline_raw"": ""下周三前"", ""deadline_iso"": ""2026-11-11""}]"
+11,2026-11-05,finance@corp.com,请补充发票材料,todo,1,"[{""task"": ""补交住宿发票"", ""deadline_raw"": ""11月10日前"", ""deadline_iso"": ""2026-11-10""}]"
+12,2026-11-05,qa@corp.com,回归测试待确认,todo,1,"[{""task"": ""完成回归测试并提交缺陷清单"", ""deadline_raw"": ""月底前"", ""deadline_iso"": ""2026-11-30""}]"
+13,2026-11-05,mentor@univ.edu,开题材料请尽快确认,todo,1,"[{""task"": ""确认开题修改意见并回传"", ""deadline_raw"": ""明天下午3点前"", ""deadline_iso"": ""2026-11-06T15:00""}]"
+14,2026-11-05,client@corp.com,合同条款核对,todo,1,"[{""task"": ""核对合同条款并反馈"", ""deadline_raw"": ""下周五前"", ""deadline_iso"": ""2026-11-13""}]"
+15,2026-11-05,dev@corp.com,接口文档更新,todo,1,"[{""task"": ""更新接口文档并同步"", ""deadline_raw"": ""本周三下班前"", ""deadline_iso"": ""2026-11-05T18:00""}]"
+16,2026-11-05,hr@corp.com,培训报名表,todo,1,"[{""task"": ""完成培训线上报名"", ""deadline_raw"": ""11月20日前"", ""deadline_iso"": ""2026-11-20""}]"
+17,2026-11-05,pm@corp.com,项目周会邀请,meeting,1,"[{""task"": ""参加项目周会"", ""deadline_raw"": ""本周五10:00"", ""deadline_iso"": ""2026-11-06T10:00""}]"
+18,2026-11-05,leader@corp.com,需求评审会通知,meeting,1,"[{""task"": ""参加需求评审会"", ""deadline_raw"": ""下周一14:00"", ""deadline_iso"": ""2026-11-09T14:00""}]"
+19,2026-11-05,admin@corp.com,季度总结会,meeting,1,"[{""task"": ""参加季度总结会并汇报"", ""deadline_raw"": ""11月25日9:30"", ""deadline_iso"": ""2026-11-25T09:30""}]"
+20,2026-11-05,pm@corp.com,站会改期通知,meeting,1,"[{""task"": ""参加站会"", ""deadline_raw"": ""明天上午9:15"", ""deadline_iso"": ""2026-11-06T09:15""}]"
+21,2026-11-05,client@corp.com,对接会议安排,meeting,1,"[{""task"": ""参加对接会"", ""deadline_raw"": ""下周三15:00"", ""deadline_iso"": ""2026-11-11T15:00""}]"
+22,2026-11-05,hr@corp.com,新员工培训会,meeting,1,"[{""task"": ""参加新员工培训会"", ""deadline_raw"": ""11月16日10:00"", ""deadline_iso"": ""2026-11-16T10:00""}]"
+23,2026-11-05,leader@corp.com,紧急线上会议,meeting,1,"[{""task"": ""参加紧急线上会议"", ""deadline_raw"": ""今天16:30"", ""deadline_iso"": ""2026-11-05T16:30""}]"
+24,2026-11-05,pm@corp.com,迭代复盘会,meeting,1,"[{""task"": ""参加迭代复盘会"", ""deadline_raw"": ""本周五16:00"", ""deadline_iso"": ""2026-11-06T16:00""}]"
+25,2026-11-05,colleague@corp.com,资料分享,general,0,[]
+26,2026-11-05,client@corp.com,感谢支持,general,0,[]
+27,2026-11-05,colleague@corp.com,午餐约一下,general,0,[]
+28,2026-11-05,friend@univ.edu,近况问候,general,0,[]
+29,2026-11-05,leader@corp.com,收到，辛苦了,general,0,[]
+30,2026-11-05,colleague@corp.com,会议纪要存档,general,0,[]
+31,2026-11-05,client@corp.com,咨询产品信息,general,0,[]
+32,2026-11-05,colleague@corp.com,文件已找到,general,0,[]

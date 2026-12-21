@@ -1,0 +1,33 @@
+# ===== 环境变量与密钥（禁止提交） =====
+.env
+*.env
+!.env.example
+
+# ===== SQLite 数据库（可用 python -m scripts.init_db 重建） =====
+*.db
+*.db-wal
+*.db-shm
+
+# ===== Python 缓存与构建产物 =====
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+build/
+dist/
+
+# ===== 虚拟环境 =====
+.venv/
+venv/
+env/
+
+# ===== 临时与系统文件 =====
+*.log
+*.tmp
+*.bak
+.DS_Store
+Thumbs.db
+
+# ===== 编辑器配置 =====
+.idea/
+.vscode/

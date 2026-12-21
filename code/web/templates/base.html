@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>邮件智能处理工作台</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">邮件智能处理与待办任务管理系统</div>
+  <nav class="nav">
+    <a href="/" class="{{ 'on' if active=='emails' }}">邮件</a>
+    <a href="/todos" class="{{ 'on' if active=='todos' }}">待办</a>
+    <a href="/calendar" class="{{ 'on' if active=='calendar' }}">日程</a>
+    <a href="/reminders" class="{{ 'on' if active=='reminders' }}">提醒</a>
+    <a href="/confirms" class="{{ 'on' if active=='confirms' }}">确认中心</a>
+    <a href="/logs" class="{{ 'on' if active=='logs' }}">执行日志</a>
+    <a href="/dashboard" class="{{ 'on' if active=='dashboard' }}">看板</a>
+    <a href="/settings" class="{{ 'on' if active=='settings' }}">设置</a>
+  </nav>
+  <div id="health" class="health">检测中…</div>
+</header>
+<main class="container">
+{% block content %}{% endblock %}
+</main>
+<script src="/static/app.js"></script>
+</body>
+</html>

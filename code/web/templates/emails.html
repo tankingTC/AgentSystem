@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="panel">
+  <h2>邮件列表（共 {{ emails|length }} 封）</h2>
+  <p class="muted">点击卡片查看内容并进行智能操作。</p>
+</div>
+
+<div class="card-grid">
+  {% for m in emails %}
+  <div class="mail-card" onclick="openMailModal({{ m.id }})">
+    <div class="card-top">
+      {% if m.intent %}<span class="badge {{ m.intent }}">{{ m.intent }}</span>
+      {% else %}<span class="badge received">未分类</span>{% endif %}
+      <button class="btn sm" onclick="event.stopPropagation();runEmail({{ m.id }})">智能处理</button>
+    </div>
+    <div class="card-title">{{ m.subject }}</div>
+    <div class="card-sender muted">{{ m.sender }}</div>
+    <div class="card-summary">{{ m.summary or m.body }}</div>
+    <div class="card-foot">
+      <span class="badge {{ m.status }}">{{ m.status }}</span>
+      <span class="muted">#{{ m.id }}</span>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+
+<!-- 邮件详情弹窗 -->
+<div class="modal-mask" id="modal-mask">
+  <div class="modal" id="modal">
+    <button class="modal-close" onclick="closeMailModal()">×</button>
+    <div id="modal-body"><p class="muted">加载中…</p></div>
+  </div>
+</div>
+
+<script>
+const mask = document.getElementById("modal-mask");
+
+async function openMailModal(id) {
+  mask.classList.add("show");
+  const box = document.getElementById("modal-body");
+  box.innerHTML = '<p class="muted">加载中…</p>';
+  const m = await fetch(`/api/emails/${id}`).then((x) => x.json());
+  const intentBadge = m.intent
+    ? `<span class="badge ${m.intent}">${m.intent}</span>`
+    : '<span class="badge received">未分类</span>';
+  box.innerHTML = `
+    <h2>${m.subject}</h2>
+    <p class="muted">发件人：${m.sender} ｜ 接收：${m.recv_date}
+      ｜ 状态：<span class="badge ${m.status}">${m.status}</span> ｜ ${intentBadge}</p>
+    <h3>AI 摘要</h3>
+    <p>${m.summary || "尚未生成"}</p>
+    <h3>原始正文</h3>
+    <div class="mono">${m.body}</div>
+    <div class="modal-actions">
+      <button class="btn" onclick="runEmail(${m.id})">智能处理</button>
+      <a class="btn ghost" href="/emails/${m.id}">查看完整详情</a>
+      <button class="btn ghost" onclick="closeMailModal()">关闭</button>
+    </div>`;
+}
+
+function closeMailModal() {
+  mask.classList.remove("show");
+}
+
+mask.addEventListener("click", (e) => {
+  if (e.target === mask) closeMailModal();
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") closeMailModal();
+});
+</script>
+{% endblock %}

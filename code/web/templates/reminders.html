@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="panel">
+  <h2>提醒中心</h2>
+  <p class="muted">当前时间：<span class="mono">{{ data.now }}</span>
+    （打开本页时自动扫描到点提醒，无需后台进程）</p>
+</div>
+
+<div class="panel">
+  <h3>到点 / 逾期提醒（{{ data.due|length }}）</h3>
+  {% if data.due %}
+  <table>
+    <thead><tr><th>状态</th><th>标题</th><th>提醒时间</th><th>来源</th><th>操作</th></tr></thead>
+    <tbody>
+    {% for r in data.due %}
+    <tr>
+      <td>
+        {% if r.is_overdue %}<span class="badge failed">已逾期</span>
+        {% else %}<span class="badge pending">已到点</span>{% endif %}
+      </td>
+      <td>{{ r.title }}</td>
+      <td class="mono">{{ r.reminder }}</td>
+      <td>
+        {% if r.email_id %}<a class="link" href="/emails/{{ r.email_id }}">邮件 {{ r.email_id }}</a>
+        {% else %}—{% endif %}
+      </td>
+      <td><button class="btn ok sm" onclick="doneReminder({{ r.id }}, this)">标记完成</button></td>
+    </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% else %}<p class="muted">暂无到点提醒。</p>{% endif %}
+</div>
+
+<div class="panel">
+  <h3>逾期待办（{{ data.overdue_todos|length }}）</h3>
+  {% if data.overdue_todos %}
+  <table>
+    <thead><tr><th>任务</th><th>截止时间</th><th>状态</th><th>来源</th></tr></thead>
+    <tbody>
+    {% for t in data.overdue_todos %}
+    <tr>
+      <td>{{ t.task }}</td>
+      <td class="mono">{{ t.deadline_iso }}</td>
+      <td><span class="badge failed">逾期 · {{ t.status }}</span></td>
+      <td>
+        {% if t.email_id %}<a class="link" href="/emails/{{ t.email_id }}">{{ t.subject or ("邮件 "~t.email_id) }}</a>
+        {% else %}—{% endif %}
+      </td>
+    </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% else %}<p class="muted">没有逾期的待办。</p>{% endif %}
+</div>
+
+<div class="panel">
+  <h3>待提醒（{{ data.waiting|length }}）</h3>
+  {% if data.waiting %}
+  <table>
+    <thead><tr><th>标题</th><th>提醒时间</th><th>来源</th></tr></thead>
+    <tbody>
+    {% for r in data.waiting %}
+    <tr>
+      <td>{{ r.title }}</td>
+      <td class="mono">{{ r.reminder }}</td>
+      <td>
+        {% if r.email_id %}<a class="link" href="/emails/{{ r.email_id }}">邮件 {{ r.email_id }}</a>
+        {% else %}—{% endif %}
+      </td>
+    </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% else %}<p class="muted">暂无等待中的提醒。</p>{% endif %}
+</div>
+
+<div class="panel">
+  <h3>已完成（{{ data.done|length }}）</h3>
+  {% if data.done %}
+  <table>
+    <thead><tr><th>标题</th><th>提醒时间</th><th>完成时间</th></tr></thead>
+    <tbody>
+    {% for r in data.done %}
+    <tr>
+      <td>{{ r.title }}</td>
+      <td class="mono">{{ r.reminder }}</td>
+      <td class="mono">{{ r.fired_at or "—" }}</td>
+    </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% else %}<p class="muted">暂无已完成的提醒。</p>{% endif %}
+</div>
+
+<script>
+function doneReminder(id, btn) {
+  btn.disabled = true;
+  fetch('/api/reminders/' + id + '/done', {method: 'POST'})
+    .then(function (r) { return r.json(); })
+    .then(function () { location.reload(); })
+    .catch(function () { btn.disabled = false; });
+}
+</script>
+{% endblock %}

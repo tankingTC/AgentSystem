@@ -1,0 +1,8 @@
+{
+  "model_name": "deepseek-v4.1-flash",
+  "app_mode": "auto",
+  "enable_injection_guard": true,
+  "enable_masking": true,
+  "enable_rate_limit": true,
+  "confidence_threshold": 0.6
+}

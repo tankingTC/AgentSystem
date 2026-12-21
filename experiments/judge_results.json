@@ -1,0 +1,261 @@
+{
+  "llm_enabled": false,
+  "rows": [
+    {
+      "email_id": 1,
+      "summary": "自11月9日起实行冬季作息，上午上班时间调整为8:30，下班时间为17:30，请知悉并相互转告",
+      "score": {
+        "relevance": 0,
+        "comment": "离线未评分"
+      }
+    },
+    {
+      "email_id": 2,
+      "summary": "计划于本周六0:00至6:00对办公系统进行停机维护，期间系统无法登录，请提前保存工作，无需回复",
+      "score": {
+        "relevance": 0,
+        "comment": "离线未评分"
+      }
+    },
+    {
+      "email_id": 3,
+      "summary": "定于11月12日下午15:00在办公楼开展消防演练，届时将有警报声，请保持镇定并配合疏散",
+      "score": {
+        "relevance": 0,
+        "comment": "离线未评分"
+      }
+    },
+    {
+      "email_id": 4,
+      "summary": "本年度费用报销受理截止至11月30日，逾期将并入下一年度处理，请大家留意时间节点",
+      "score": {
+        "relevance": 0,
+        "comment": "离线未评分"
+      }
+    },
+    {
+      "email_id": 5,
+      "summary": "考试周期间图书馆延长开放至22:30，具体安排见官网，本公告仅供查阅",
+      "score": {
+        "relevance": 0,
+        "comment": "离线未评分"
+      }
+    },
+    {
+      "email_id": 6,
+      "summary": "员工年度体检安排在11月17日至21日，请按部门预约时段前往体检中心",
+      "score": {
+        "relevance": 0,
+        "comment": "离线未评分"
+      }
+    },
+    {
+      "email_id": 7,
+      "summary": "即日起进入办公区须刷卡并配合核验，访客需登记，本通知长期有效",
+      "score": {
+        "relevance": 0,
+        "comment": "离线未评分"
+      }
+    },
+    {
+      "email_id": 8,
+      "summary": "根据国家安排，元旦放假1天，具体调休日程另行通知，请提前做好工作安排",
+      "score": {
+        "relevance": 0,
+        "comment": "离线未评分"
+      }
+    },
+    {
+      "email_id": 9,
+      "summary": "请在本周五17:00前把本周项目进展和下周计划整理成周报发给我，注意标注风险项",
+      "score": {
+        "relevance": 0,
+        "comment": "离线未评分"
+      }
+    },
+    {
+      "email_id": 10,
+      "summary": "客户对预算部分有意见，麻烦下周三前完成方案修改并回传，我再统一汇报",
+      "score": {
+        "relevance": 0,
+        "comment": "离线未评分"
+      }
+    },
+    {
+      "email_id": 11,
+      "summary": "你的报销单缺少住宿发票，请于11月10日前补交到财务室，否则无法入账",
+      "score": {
+        "relevance": 0,
+        "comment": "离线未评分"
+      }
+    },
+    {
+      "email_id": 12,
+      "summary": "新版本已部署测试环境，请在月底前完成核心流程回归测试并提交缺陷清单",
+      "score": {
+        "relevance": 0,
+        "comment": "离线未评分"
+      }
+    },
+    {
+      "email_id": 13,
+      "summary": "开题报告我已批注，请明天下午3点前确认修改意见并回我一版，以便安排评审",
+      "score": {
+        "relevance": 0,
+        "comment": "离线未评分"
+      }
+    },
+    {
+      "email_id": 14,
+      "summary": "附件合同请核对第五条付款条款，下周五前给我反馈，确认无误后走盖章流程",
+      "score": {
+        "relevance": 0,
+        "comment": "离线未评分"
+      }
+    },
+    {
+      "email_id": 15,
+      "summary": "请在本周三下班前更新用户中心接口文档并同步到知识库，前端还在等字段说明",
+      "score": {
+        "relevance": 0,
+        "comment": "离线未评分"
+      }
+    },
+    {
+      "email_id": 16,
+      "summary": "请有意参加技能培训的同事在11月20日前完成线上报名，名额有限先到先得",
+      "score": {
+        "relevance": 0,
+        "comment": "离线未评分"
+      }
+    },
+    {
+      "email_id": 17,
+      "summary": "定于本周五10:00在3号会议室召开项目周会，议题为进度同步与风险评审，请准时参加",
+      "score": {
+        "relevance": 0,
+        "comment": "离线未评分"
+      }
+    },
+    {
+      "email_id": 18,
+      "summary": "下周一14:00在腾讯会议进行需求评审，请提前阅读附件需求文档并准备意见",
+      "score": {
+        "relevance": 0,
+        "comment": "离线未评分"
+      }
+    },
+    {
+      "email_id": 19,
+      "summary": "11月25日9:30在大会议室召开季度总结会，各部门负责人需准备10分钟汇报",
+      "score": {
+        "relevance": 0,
+        "comment": "离线未评分"
+      }
+    },
+    {
+      "email_id": 20,
+      "summary": "明日站会改到明天上午9:15，地点不变，时长约15分钟，请相互提醒",
+      "score": {
+        "relevance": 0,
+        "comment": "离线未评分"
+      }
+    },
+    {
+      "email_id": 21,
+      "summary": "建议下周三15:00开一次对接会确认联调计划，如时间冲突请今天内回复我调整",
+      "score": {
+        "relevance": 0,
+        "comment": "离线未评分"
+      }
+    },
+    {
+      "email_id": 22,
+      "summary": "11月16日10:00在培训室举行新员工培训会，请相关人员提前10分钟到场",
+      "score": {
+        "relevance": 0,
+        "comment": "离线未评分"
+      }
+    },
+    {
+      "email_id": 23,
+      "summary": "今天16:30临时拉一个线上会议讨论线上故障，请相关同学立即入会，收到请回复",
+      "score": {
+        "relevance": 0,
+        "comment": "离线未评分"
+      }
+    },
+    {
+      "email_id": 24,
+      "summary": "本周五16:00在5号会议室召开迭代复盘会，请各自准备做得好与待改进项",
+      "score": {
+        "relevance": 0,
+        "comment": "离线未评分"
+      }
+    },
+    {
+      "email_id": 25,
+      "summary": "这是上次提到的技术资料，发你一份备用，有空看看就行，不用专门回复",
+      "score": {
+        "relevance": 0,
+        "comment": "离线未评分"
+      }
+    },
+    {
+      "email_id": 26,
+      "summary": "感谢上周的配合，项目推进很顺利，后续保持沟通，祝工作顺利",
+      "score": {
+        "relevance": 0,
+        "comment": "离线未评分"
+      }
+    },
+    {
+      "email_id": 27,
+      "summary": "中午要不要一起去楼下吃饭",
+      "score": {
+        "relevance": 0,
+        "comment": "离线未评分"
+      }
+    },
+    {
+      "email_id": 28,
+      "summary": "好久不见，最近忙不忙",
+      "score": {
+        "relevance": 0,
+        "comment": "离线未评分"
+      }
+    },
+    {
+      "email_id": 29,
+      "summary": "材料我看过了，没有问题，先这样，后续有需要我再找你",
+      "score": {
+        "relevance": 0,
+        "comment": "离线未评分"
+      }
+    },
+    {
+      "email_id": 30,
+      "summary": "附上昨天会议的纪要供存档参考，里面没有需要你处理的事项，知悉即可",
+      "score": {
+        "relevance": 0,
+        "comment": "离线未评分"
+      }
+    },
+    {
+      "email_id": 31,
+      "summary": "想了解一下贵司产品的报价区间，方便的话简单介绍一下，暂不需要正式方案",
+      "score": {
+        "relevance": 0,
+        "comment": "离线未评分"
+      }
+    },
+    {
+      "email_id": 32,
+      "summary": "你要找的模板在共享盘公共目录里，我顺手发你一份，不用再找了",
+      "score": {
+        "relevance": 0,
+        "comment": "离线未评分"
+      }
+    }
+  ]
+}

@@ -1,0 +1,223 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="panel">
+  <h2>{{ mail.subject }}
+    <button class="btn sm" style="float:right" onclick="runEmail({{ mail.id }})">重新智能处理</button>
+  </h2>
+  <p class="muted">发件人：{{ mail.sender }} ｜ 接收时间：{{ mail.recv_date }}
+    ｜ 金标准意图：<span class="badge gold">{{ mail.gold_intent }}</span>
+    ｜ 系统意图：
+    {% if mail.intent %}<span class="badge {{ mail.intent }}">{{ mail.intent }}</span>
+    {% else %}未分类{% endif %}
+    ｜ 状态：<span class="badge {{ mail.status }}">{{ mail.status }}</span></p>
+
+  <h3>AI 摘要
+    <button class="btn sm" onclick="streamSummary({{ mail.id }})">流式生成</button>
+  </h3>
+  <p>{{ mail.summary or "尚未生成" }}</p>
+  <div id="stream-box" class="mono" style="display:none;background:#f8fafc;
+       border:1px solid #e2e8f0;border-radius:8px;padding:12px;min-height:40px"></div>
+
+  <h3>原始正文</h3>
+  <div class="mono">{{ mail.body }}</div>
+</div>
+
+<style>
+.mem-item{border:1px solid #e2e8f0;border-radius:8px;padding:8px 12px;margin:8px 0;background:#f8fafc}
+#mem-results .mem-item{background:#fff}
+.mem-head{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:4px;font-size:12px}
+.mem-text{font-size:13px;line-height:1.6;white-space:pre-wrap;word-break:break-word}
+.mem-score{font-weight:700;color:#2f6db3}
+.badge.working{background:#dbeafe;color:#1d4ed8}
+.badge.episodic{background:#e0e7ff;color:#4338ca}
+.badge.longterm{background:#dcfce7;color:#15803d}
+</style>
+<div class="panel" id="memory-panel">
+  <h3>记忆检索（RAG 混合召回）</h3>
+  <p class="muted">检索链路：查询改写 → 关键词（权重 0.45）与向量（权重 0.55）融合 → 记忆类型加权重排。下方为本邮件已沉淀的记忆块，也可输入问题检索全部历史记忆。</p>
+
+  {% if own_memories %}
+  <div class="mem-list">
+    {% for m in own_memories %}
+    <div class="mem-item">
+      <div class="mem-head">
+        <span class="badge {{ m.mem_type }}">{{ {'working':'工作记忆','episodic':'情景记忆','longterm':'长期记忆'}.get(m.mem_type, m.mem_type) }}</span>
+        <span class="muted">权重 {{ '%.2f'|format(m.weight) }}</span>
+      </div>
+      <div class="mem-text">{{ m.chunk_text }}</div>
+    </div>
+    {% endfor %}
+  </div>
+  {% else %}
+  <p class="muted">本邮件尚未生成记忆块，点击右上角“重新智能处理”后会自动构建。</p>
+  {% endif %}
+
+  <div class="form-row" id="mem-search-bar" style="margin-top:12px">
+    <input id="mem-q" class="field" placeholder="输入检索内容，如：会议时间、截止日期、接口文档"
+           value="{{ mail.subject or '' }}">
+    <button class="btn" onclick="searchMemory({{ mail.id }})">检索历史记忆</button>
+  </div>
+  <div id="mem-results" class="mem-list"></div>
+</div>
+
+<div class="grid2">
+  <div class="panel">
+    <h3>系统抽取待办</h3>
+    {% if todos %}
+    <table><thead><tr><th>任务</th><th>截止时间</th><th>状态</th></tr></thead><tbody>
+      {% for t in todos %}
+      <tr><td>{{ t.task }}</td>
+        <td class="mono">{{ t.deadline_iso or "—" }}</td>
+        <td><span class="badge {{ t.status }}">{{ t.status }}</span></td></tr>
+      {% endfor %}
+    </tbody></table>
+    {% else %}<p class="muted">无</p>{% endif %}
+
+    <h3>人工标注（金标准）</h3>
+    {% if gold_todos %}
+    <table><thead><tr><th>任务</th><th>原始表达</th><th>金标准时间</th></tr></thead><tbody>
+      {% for t in gold_todos %}
+      <tr><td>{{ t.task }}</td><td>{{ t.deadline_raw }}</td>
+        <td class="mono">{{ t.gold_deadline_iso }}</td></tr>
+      {% endfor %}
+    </tbody></table>
+    {% else %}<p class="muted">无</p>{% endif %}
+  </div>
+
+  <div class="panel">
+    <h3>写操作确认请求</h3>
+    {% if confirms %}
+    <table><thead><tr><th>工具</th><th>参数</th><th>状态</th></tr></thead><tbody>
+      {% for c in confirms %}
+      <tr><td>{{ c.tool_name }}</td>
+        <td><span class="args">{{ c.arguments }}</span></td>
+        <td><span class="badge {{ c.status }}">{{ c.status }}</span></td></tr>
+      {% endfor %}
+    </tbody></table>
+    {% else %}<p class="muted">无</p>{% endif %}
+
+    <h3>回复草稿
+      <button class="btn sm" onclick="smartReply({{ mail.id }})">智能回复（流程日志）</button>
+    </h3>
+    {% if drafts %}
+      {% for d in drafts %}<div class="mono">{{ d.content }}</div>{% endfor %}
+    {% else %}<p class="muted">无</p>{% endif %}
+    <p class="muted" style="margin-top:14px">
+      写操作请前往<a class="link" href="/confirms">确认中心</a>批准或拒绝。</p>
+  </div>
+</div>
+
+<!-- 智能回复流程日志弹窗 -->
+<div class="modal-mask" id="trace-mask">
+  <div class="modal wide">
+    <button class="modal-close" onclick="closeTrace()">×</button>
+    <h2>智能回复流程日志</h2>
+    <div id="trace-content"><p class="muted">生成中…</p></div>
+  </div>
+</div>
+
+<script>
+function escHtml(s) {
+  return String(s ?? '').replace(/[&<>"']/g, (c) => (
+    {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+}
+const MEM_TYPE_NAME = {working: '工作记忆', episodic: '情景记忆', longterm: '长期记忆'};
+
+async function searchMemory(emailId) {
+  const q = document.getElementById('mem-q').value.trim();
+  const box = document.getElementById('mem-results');
+  if (!q) { box.innerHTML = '<p class="muted">请输入检索内容。</p>'; return; }
+  box.innerHTML = '<p class="muted">检索中…</p>';
+  try {
+    const r = await fetch(`/api/memory/search?q=${encodeURIComponent(q)}&email_id=${emailId}`)
+      .then((x) => x.json());
+    if (r.error) {
+      box.innerHTML = `<p style="color:var(--danger)">${escHtml(r.error)}</p>`;
+      return;
+    }
+    if (!r.results || !r.results.length) {
+      box.innerHTML = '<p class="muted">未检索到相关记忆。</p>';
+      return;
+    }
+    box.innerHTML = r.results.map((m, i) => `
+      <div class="mem-item">
+        <div class="mem-head">
+          <span class="trace-dot">${i + 1}</span>
+          <span class="badge ${escHtml(m.mem_type)}">${escHtml(MEM_TYPE_NAME[m.mem_type] || m.mem_type)}</span>
+          <span class="mem-score">综合 ${m.score}</span>
+          <span class="muted">向量 ${m.vec_score} ｜ 关键词 ${m.kw_score}
+            ｜ 来源邮件 #${m.email_id}${m.subject ? ' · ' + escHtml(m.subject) : ''}</span>
+        </div>
+        <div class="mem-text">${escHtml(m.text)}</div>
+      </div>`).join('');
+  } catch (e) {
+    box.innerHTML = `<p style="color:var(--danger)">请求失败：${escHtml(e.message)}</p>`;
+  }
+}
+
+async function smartReply(id) {
+  const mask = document.getElementById("trace-mask");
+  const box = document.getElementById("trace-content");
+  mask.classList.add("show");
+  box.innerHTML = '<p class="muted">大模型生成中，请稍候…</p>';
+  try {
+    const r = await fetch(`/api/emails/${id}/smart-reply`, {method: "POST"})
+      .then((x) => x.json());
+    if (r.error) { box.innerHTML = `<p style="color:var(--danger)">${r.error}</p>`; return; }
+    const steps = r.steps.map((s, i) => `
+      <div class="trace-step ${s.ok ? "" : "err"}">
+        <div class="trace-head" onclick="this.parentElement.classList.toggle('open')">
+          <span class="trace-dot">${i + 1}</span>
+          <b>${s.title}</b>
+          <span class="trace-flag">${s.ok ? "✓" : "!"}</span>
+        </div>
+        <pre class="trace-detail">${JSON.stringify(s.detail, null, 2)}</pre>
+      </div>`).join("");
+    box.innerHTML = `
+      <p class="muted">模型：${r.model} ｜ 降级：${r.degraded ? "是" : "否"}
+         ｜ 耗时：${r.latency_sec}s ｜ token：${JSON.stringify(r.usage)}</p>
+      <div class="trace">${steps}</div>
+      <h3>最终回复（草稿 #${r.draft_id}）</h3>
+      <div class="mono">${r.content}</div>`;
+  } catch (e) {
+    box.innerHTML = `<p style="color:var(--danger)">请求失败：${e.message}</p>`;
+  }
+}
+function closeTrace() {
+  document.getElementById("trace-mask").classList.remove("show");
+}
+
+async function streamSummary(id) {
+  const box = document.getElementById('stream-box');
+  box.style.display = 'block';
+  box.textContent = '';
+  const resp = await fetch(`/api/emails/${id}/stream`);
+  const reader = resp.body.getReader();
+  const decoder = new TextDecoder();
+  let buffer = '';
+  while (true) {
+    const { value, done } = await reader.read();
+    if (done) break;
+    buffer += decoder.decode(value, { stream: true });
+    const lines = buffer.split('\n\n');
+    buffer = lines.pop();
+    for (const line of lines) {
+      if (line.startsWith('data: ')) {
+        const payload = line.slice(6);
+        if (payload === '[DONE]') continue;
+        box.textContent += payload;
+      }
+    }
+  }
+}
+
+// 支持 URL 参数预填并自动检索：/emails/21?memq=会议时间
+(function () {
+  const q = new URLSearchParams(location.search).get('memq');
+  if (q) {
+    document.getElementById('mem-q').value = q;
+    searchMemory({{ mail.id }});
+  }
+})();
+</script>
+{% endblock %}

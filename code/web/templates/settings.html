@@ -1,0 +1,123 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="panel">
+  <h2>系统设置</h2>
+
+  <div class="form-row">
+    <label>对话模型</label>
+    <input list="model-list" id="model_name" class="field"
+           value="{{ s.model_name }}" placeholder="选择或输入模型 ID">
+    <datalist id="model-list"></datalist>
+    <small class="muted" id="model-status">正在加载远程模型…</small>
+  </div>
+
+  <div class="form-row">
+    <label>运行模式</label>
+    <select id="app_mode" class="field">
+      <option value="auto" {{ 'selected' if s.app_mode=='auto' }}>自动（有密钥用模型，无则离线）</option>
+      <option value="llm" {{ 'selected' if s.app_mode=='llm' }}>强制真实模型</option>
+      <option value="offline" {{ 'selected' if s.app_mode=='offline' }}>强制离线</option>
+    </select>
+  </div>
+
+  <div class="form-row">
+    <label>置信度阈值</label>
+    <input type="number" id="confidence_threshold" class="field small"
+           min="0" max="1" step="0.05" value="{{ s.confidence_threshold }}">
+    <small class="muted">低于该值触发模型复核</small>
+  </div>
+
+  <h3>安全功能开关</h3>
+  <div class="switch-row">
+    <label><input type="checkbox" id="enable_injection_guard"
+      {{ 'checked' if s.enable_injection_guard }}> 提示注入防护</label>
+    <label><input type="checkbox" id="enable_masking"
+      {{ 'checked' if s.enable_masking }}> 敏感信息脱敏</label>
+    <label><input type="checkbox" id="enable_rate_limit"
+      {{ 'checked' if s.enable_rate_limit }}> 接口限流</label>
+  </div>
+
+  <h3>回复生成设置</h3>
+  <div class="form-row">
+    <label>回复语气</label>
+    <select id="reply_tone" class="field">
+      <option value="formal" {{ 'selected' if s.reply_tone=='formal' }}>正式专业</option>
+      <option value="concise" {{ 'selected' if s.reply_tone=='concise' }}>简洁直接</option>
+      <option value="friendly" {{ 'selected' if s.reply_tone=='friendly' }}>友好亲切</option>
+    </select>
+  </div>
+  <div class="form-row">
+    <label>回复语言</label>
+    <select id="reply_language" class="field">
+      <option value="auto" {{ 'selected' if s.reply_language=='auto' }}>自动跟随邮件</option>
+      <option value="zh" {{ 'selected' if s.reply_language=='zh' }}>中文</option>
+      <option value="en" {{ 'selected' if s.reply_language=='en' }}>英文</option>
+    </select>
+  </div>
+  <div class="form-row">
+    <label>采样温度（越高越发散）</label>
+    <input type="number" id="temperature" class="field small"
+      min="0" max="1.5" step="0.1" value="{{ s.temperature }}">
+  </div>
+  <div class="form-row">
+    <label>最大回复长度（字/token）</label>
+    <input type="number" id="reply_max_length" class="field small"
+      min="20" max="2000" step="10" value="{{ s.reply_max_length }}">
+  </div>
+  <div class="switch-row">
+    <label><input type="checkbox" id="enable_rag_context"
+      {{ 'checked' if s.enable_rag_context }}> 回复时注入相关记忆（RAG）</label>
+    <label><input type="checkbox" id="include_greeting"
+      {{ 'checked' if s.include_greeting }}> 包含礼貌称呼</label>
+    <label><input type="checkbox" id="include_signoff"
+      {{ 'checked' if s.include_signoff }}> 包含落款</label>
+  </div>
+
+  <button class="btn" id="save-btn" style="margin-top:18px">保存设置</button>
+</div>
+
+<script>
+async function loadModels() {
+  const r = await fetch("/api/remote-models").then((x) => x.json());
+  const list = document.getElementById("model-list");
+  const status = document.getElementById("model-status");
+  if (r.models && r.models.length) {
+    list.innerHTML = r.models.map((m) => `<option value="${m}">`).join("");
+    status.textContent = `已加载 ${r.models.length} 个远程模型`;
+  } else {
+    status.textContent = "暂无法拉取远程模型，仍可手动输入";
+  }
+}
+
+document.getElementById("save-btn").onclick = async () => {
+  const payload = {
+    model_name: document.getElementById("model_name").value.trim(),
+    app_mode: document.getElementById("app_mode").value,
+    confidence_threshold: parseFloat(document.getElementById("confidence_threshold").value),
+    enable_injection_guard: document.getElementById("enable_injection_guard").checked,
+    enable_masking: document.getElementById("enable_masking").checked,
+    enable_rate_limit: document.getElementById("enable_rate_limit").checked,
+    reply_tone: document.getElementById("reply_tone").value,
+    reply_language: document.getElementById("reply_language").value,
+    temperature: parseFloat(document.getElementById("temperature").value),
+    reply_max_length: parseInt(document.getElementById("reply_max_length").value, 10),
+    enable_rag_context: document.getElementById("enable_rag_context").checked,
+    include_greeting: document.getElementById("include_greeting").checked,
+    include_signoff: document.getElementById("include_signoff").checked,
+  };
+  const resp = await fetch("/api/settings", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify(payload),
+  });
+  if (resp.ok) {
+    toast("设置已保存并生效");
+    refreshHealth();
+  } else {
+    toast("保存失败");
+  }
+};
+
+loadModels();
+</script>
+{% endblock %}

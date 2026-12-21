@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="panel">
+  <h2>日程与提醒</h2>
+  {% if events %}
+  <table>
+    <thead><tr><th>标题</th><th>开始时间</th><th>结束时间</th>
+      <th>提醒</th><th>来源</th></tr></thead>
+    <tbody>
+    {% for e in events %}
+    <tr>
+      <td>{{ e.title }}</td>
+      <td class="mono">{{ e.start_time }}</td>
+      <td class="mono">{{ e.end_time or "—" }}</td>
+      <td class="mono">{{ e.reminder or "—" }}</td>
+      <td>
+        {% if e.email_id %}<a class="link" href="/emails/{{ e.email_id }}">邮件 {{ e.email_id }}</a>
+        {% else %}—{% endif %}
+      </td>
+    </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% else %}<p class="muted">暂无日程，会议类邮件确认后会在此生成。</p>{% endif %}
+</div>
+{% endblock %}

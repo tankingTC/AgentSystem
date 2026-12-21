@@ -1,0 +1,16 @@
+{
+  "type_count": {
+    "time_error": 1
+  },
+  "cases": [
+    {
+      "email_id": 15,
+      "type": "time_error",
+      "subject": "接口文档更新",
+      "pred": "2026-11-04T18:00",
+      "gold": "2026-11-05T18:00",
+      "raw": "本周三下班前",
+      "suggestion": "完善相对星期与基准日期的映射规则"
+    }
+  ]
+}

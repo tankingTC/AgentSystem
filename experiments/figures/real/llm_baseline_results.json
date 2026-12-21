@@ -1,0 +1,21 @@
+{
+  "n_mails": 32,
+  "model": "deepseek-v4.1-flash",
+  "intent_accuracy": 0.9062,
+  "todo_precision": 0.8,
+  "todo_recall": 1.0,
+  "todo_f1": 0.8889,
+  "time_accuracy": 0.9375,
+  "time_accuracy_strict": 0.9375,
+  "time_set_accuracy": 0.9375,
+  "time_points": 16,
+  "parse_success_rate": 1.0,
+  "latency_mean_sec": 2.154,
+  "latency_median_sec": 1.583,
+  "latency_p95_sec": 5.254,
+  "prompt_tokens": 13811,
+  "completion_tokens": 8382,
+  "total_tokens": 22193,
+  "cost_note": "未获取该代理模型单价，不估算金额；以实际账单为准。",
+  "mode": "single-shot, no tools, no RAG, no state machine; time inferred by the model"
+}

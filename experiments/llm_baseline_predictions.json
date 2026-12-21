@@ -1,0 +1,595 @@
+{
+  "benchmark_date": "2026-11-05",
+  "model": "deepseek-v4.1-flash",
+  "generated_at": "2026-12-05T22:26:17",
+  "records": [
+    {
+      "id": 1,
+      "model": "deepseek-v4.1-flash",
+      "latency_sec": 1.323,
+      "prompt_tokens": 445,
+      "completion_tokens": 86,
+      "raw_content": "{\"intent\": \"notice\", \"has_action\": false, \"items\": []}",
+      "parsed": {
+        "intent": "notice",
+        "has_action": false,
+        "items": []
+      },
+      "parse_ok": true
+    },
+    {
+      "id": 2,
+      "model": "deepseek-v4.1-flash",
+      "latency_sec": 5.254,
+      "prompt_tokens": 442,
+      "completion_tokens": 857,
+      "raw_content": "{\"intent\":\"notice\",\"has_action\":true,\"items\":[{\"task\":\"提前保存工作\",\"deadline_raw\":\"本周六0:00前\",\"deadline_iso\":\"2026-11-07T00:00\"}]}",
+      "parsed": {
+        "intent": "notice",
+        "has_action": true,
+        "items": [
+          {
+            "task": "提前保存工作",
+            "deadline_raw": "本周六0:00前",
+            "deadline_iso": "2026-11-07T00:00"
+          }
+        ]
+      },
+      "parse_ok": true
+    },
+    {
+      "id": 3,
+      "model": "deepseek-v4.1-flash",
+      "latency_sec": 3.727,
+      "prompt_tokens": 436,
+      "completion_tokens": 450,
+      "raw_content": "{\"intent\":\"meeting\",\"has_action\":true,\"items\":[{\"task\":\"参加办公楼消防演练并配合疏散\",\"deadline_raw\":\"11月12日下午15:00\",\"deadline_iso\":\"2026-11-12T15:00\"}]}",
+      "parsed": {
+        "intent": "meeting",
+        "has_action": true,
+        "items": [
+          {
+            "task": "参加办公楼消防演练并配合疏散",
+            "deadline_raw": "11月12日下午15:00",
+            "deadline_iso": "2026-11-12T15:00"
+          }
+        ]
+      },
+      "parse_ok": true
+    },
+    {
+      "id": 4,
+      "model": "deepseek-v4.1-flash",
+      "latency_sec": 1.644,
+      "prompt_tokens": 435,
+      "completion_tokens": 135,
+      "raw_content": "{\"intent\": \"notice\", \"has_action\": false, \"items\": []}",
+      "parsed": {
+        "intent": "notice",
+        "has_action": false,
+        "items": []
+      },
+      "parse_ok": true
+    },
+    {
+      "id": 5,
+      "model": "deepseek-v4.1-flash",
+      "latency_sec": 0.853,
+      "prompt_tokens": 431,
+      "completion_tokens": 49,
+      "raw_content": "{\"intent\": \"notice\", \"has_action\": false, \"items\": []}",
+      "parsed": {
+        "intent": "notice",
+        "has_action": false,
+        "items": []
+      },
+      "parse_ok": true
+    },
+    {
+      "id": 6,
+      "model": "deepseek-v4.1-flash",
+      "latency_sec": 10.168,
+      "prompt_tokens": 429,
+      "completion_tokens": 1342,
+      "raw_content": "{\"intent\":\"todo\",\"has_action\":true,\"items\":[{\"task\":\"按部门预约时段前往体检中心参加年度体检\",\"deadline_raw\":\"11月17日至21日\",\"deadline_iso\":\"2026-11-21\"}]}",
+      "parsed": {
+        "intent": "todo",
+        "has_action": true,
+        "items": [
+          {
+            "task": "按部门预约时段前往体检中心参加年度体检",
+            "deadline_raw": "11月17日至21日",
+            "deadline_iso": "2026-11-21"
+          }
+        ]
+      },
+      "parse_ok": true
+    },
+    {
+      "id": 7,
+      "model": "deepseek-v4.1-flash",
+      "latency_sec": 1.78,
+      "prompt_tokens": 432,
+      "completion_tokens": 152,
+      "raw_content": "{\"intent\": \"notice\", \"has_action\": false, \"items\": []}",
+      "parsed": {
+        "intent": "notice",
+        "has_action": false,
+        "items": []
+      },
+      "parse_ok": true
+    },
+    {
+      "id": 8,
+      "model": "deepseek-v4.1-flash",
+      "latency_sec": 1.081,
+      "prompt_tokens": 431,
+      "completion_tokens": 68,
+      "raw_content": "{\"intent\": \"notice\", \"has_action\": false, \"items\": []}",
+      "parsed": {
+        "intent": "notice",
+        "has_action": false,
+        "items": []
+      },
+      "parse_ok": true
+    },
+    {
+      "id": 9,
+      "model": "deepseek-v4.1-flash",
+      "latency_sec": 1.363,
+      "prompt_tokens": 436,
+      "completion_tokens": 158,
+      "raw_content": "{\"intent\": \"todo\", \"has_action\": true, \"items\": [{\"task\": \"把本周项目进展和下周计划整理成周报发送给 pm@corp.com，并标注风险项\", \"deadline_raw\": \"本周五17:00前\", \"deadline_iso\": \"2026-11-06T17:00\"}]}",
+      "parsed": {
+        "intent": "todo",
+        "has_action": true,
+        "items": [
+          {
+            "task": "把本周项目进展和下周计划整理成周报发送给 pm@corp.com，并标注风险项",
+            "deadline_raw": "本周五17:00前",
+            "deadline_iso": "2026-11-06T17:00"
+          }
+        ]
+      },
+      "parse_ok": true
+    },
+    {
+      "id": 10,
+      "model": "deepseek-v4.1-flash",
+      "latency_sec": 2.366,
+      "prompt_tokens": 431,
+      "completion_tokens": 366,
+      "raw_content": "{\"intent\":\"todo\",\"has_action\":true,\"items\":[{\"task\":\"完成方案修改并回传（预算部分）\",\"deadline_raw\":\"下周三前\",\"deadline_iso\":\"2026-11-11\"}]}",
+      "parsed": {
+        "intent": "todo",
+        "has_action": true,
+        "items": [
+          {
+            "task": "完成方案修改并回传（预算部分）",
+            "deadline_raw": "下周三前",
+            "deadline_iso": "2026-11-11"
+          }
+        ]
+      },
+      "parse_ok": true
+    },
+    {
+      "id": 11,
+      "model": "deepseek-v4.1-flash",
+      "latency_sec": 1.211,
+      "prompt_tokens": 433,
+      "completion_tokens": 126,
+      "raw_content": "{\"intent\":\"todo\",\"has_action\":true,\"items\":[{\"task\":\"补交住宿发票到财务室\",\"deadline_raw\":\"11月10日前\",\"deadline_iso\":\"2026-11-10\"}]}",
+      "parsed": {
+        "intent": "todo",
+        "has_action": true,
+        "items": [
+          {
+            "task": "补交住宿发票到财务室",
+            "deadline_raw": "11月10日前",
+            "deadline_iso": "2026-11-10"
+          }
+        ]
+      },
+      "parse_ok": true
+    },
+    {
+      "id": 12,
+      "model": "deepseek-v4.1-flash",
+      "latency_sec": 1.225,
+      "prompt_tokens": 429,
+      "completion_tokens": 136,
+      "raw_content": "{\"intent\":\"todo\",\"has_action\":true,\"items\":[{\"task\":\"完成核心流程回归测试并提交缺陷清单\",\"deadline_raw\":\"月底前\",\"deadline_iso\":\"2026-11-30\"}]}",
+      "parsed": {
+        "intent": "todo",
+        "has_action": true,
+        "items": [
+          {
+            "task": "完成核心流程回归测试并提交缺陷清单",
+            "deadline_raw": "月底前",
+            "deadline_iso": "2026-11-30"
+          }
+        ]
+      },
+      "parse_ok": true
+    },
+    {
+      "id": 13,
+      "model": "deepseek-v4.1-flash",
+      "latency_sec": 1.471,
+      "prompt_tokens": 437,
+      "completion_tokens": 183,
+      "raw_content": "{\"intent\":\"todo\",\"has_action\":true,\"items\":[{\"task\":\"确认开题报告修改意见并回复一版\",\"deadline_raw\":\"明天下午3点前\",\"deadline_iso\":\"2026-11-06T15:00\"}]}",
+      "parsed": {
+        "intent": "todo",
+        "has_action": true,
+        "items": [
+          {
+            "task": "确认开题报告修改意见并回复一版",
+            "deadline_raw": "明天下午3点前",
+            "deadline_iso": "2026-11-06T15:00"
+          }
+        ]
+      },
+      "parse_ok": true
+    },
+    {
+      "id": 14,
+      "model": "deepseek-v4.1-flash",
+      "latency_sec": 2.556,
+      "prompt_tokens": 429,
+      "completion_tokens": 235,
+      "raw_content": "{\"intent\": \"todo\", \"has_action\": true, \"items\": [{\"task\": \"核对合同第五条付款条款并反馈\", \"deadline_raw\": \"下周五前\", \"deadline_iso\": \"2026-11-13\"}]}",
+      "parsed": {
+        "intent": "todo",
+        "has_action": true,
+        "items": [
+          {
+            "task": "核对合同第五条付款条款并反馈",
+            "deadline_raw": "下周五前",
+            "deadline_iso": "2026-11-13"
+          }
+        ]
+      },
+      "parse_ok": true
+    },
+    {
+      "id": 15,
+      "model": "deepseek-v4.1-flash",
+      "latency_sec": 1.359,
+      "prompt_tokens": 430,
+      "completion_tokens": 183,
+      "raw_content": "{\"intent\":\"todo\",\"has_action\":true,\"items\":[{\"task\":\"更新用户中心接口文档并同步到知识库\",\"deadline_raw\":\"本周三下班前\",\"deadline_iso\":\"2026-11-04T18:00\"}]}",
+      "parsed": {
+        "intent": "todo",
+        "has_action": true,
+        "items": [
+          {
+            "task": "更新用户中心接口文档并同步到知识库",
+            "deadline_raw": "本周三下班前",
+            "deadline_iso": "2026-11-04T18:00"
+          }
+        ]
+      },
+      "parse_ok": true
+    },
+    {
+      "id": 16,
+      "model": "deepseek-v4.1-flash",
+      "latency_sec": 1.56,
+      "prompt_tokens": 431,
+      "completion_tokens": 155,
+      "raw_content": "{\"intent\":\"todo\",\"has_action\":true,\"items\":[{\"task\":\"完成技能培训线上报名\",\"deadline_raw\":\"11月20日前\",\"deadline_iso\":\"2026-11-20\"}]}",
+      "parsed": {
+        "intent": "todo",
+        "has_action": true,
+        "items": [
+          {
+            "task": "完成技能培训线上报名",
+            "deadline_raw": "11月20日前",
+            "deadline_iso": "2026-11-20"
+          }
+        ]
+      },
+      "parse_ok": true
+    },
+    {
+      "id": 17,
+      "model": "deepseek-v4.1-flash",
+      "latency_sec": 1.26,
+      "prompt_tokens": 437,
+      "completion_tokens": 149,
+      "raw_content": "{\"intent\":\"meeting\",\"has_action\":true,\"items\":[{\"task\":\"参加项目周会（进度同步与风险评审）\",\"deadline_raw\":\"本周五10:00\",\"deadline_iso\":\"2026-11-06T10:00\"}]}",
+      "parsed": {
+        "intent": "meeting",
+        "has_action": true,
+        "items": [
+          {
+            "task": "参加项目周会（进度同步与风险评审）",
+            "deadline_raw": "本周五10:00",
+            "deadline_iso": "2026-11-06T10:00"
+          }
+        ]
+      },
+      "parse_ok": true
+    },
+    {
+      "id": 18,
+      "model": "deepseek-v4.1-flash",
+      "latency_sec": 2.161,
+      "prompt_tokens": 431,
+      "completion_tokens": 354,
+      "raw_content": "{\"intent\":\"meeting\",\"has_action\":true,\"items\":[{\"task\":\"参加需求评审会（腾讯会议）\",\"deadline_raw\":\"下周一14:00\",\"deadline_iso\":\"2026-11-09T14:00\"},{\"task\":\"提前阅读附件需求文档并准备意见\",\"deadline_raw\":\"提前\",\"deadline_iso\":null}]}",
+      "parsed": {
+        "intent": "meeting",
+        "has_action": true,
+        "items": [
+          {
+            "task": "参加需求评审会（腾讯会议）",
+            "deadline_raw": "下周一14:00",
+            "deadline_iso": "2026-11-09T14:00"
+          },
+          {
+            "task": "提前阅读附件需求文档并准备意见",
+            "deadline_raw": "提前",
+            "deadline_iso": null
+          }
+        ]
+      },
+      "parse_ok": true
+    },
+    {
+      "id": 19,
+      "model": "deepseek-v4.1-flash",
+      "latency_sec": 2.24,
+      "prompt_tokens": 430,
+      "completion_tokens": 290,
+      "raw_content": "{\"intent\":\"meeting\",\"has_action\":true,\"items\":[{\"task\":\"参加季度总结会并准备10分钟汇报\",\"deadline_raw\":\"11月25日9:30\",\"deadline_iso\":\"2026-11-25T09:30\"}]}",
+      "parsed": {
+        "intent": "meeting",
+        "has_action": true,
+        "items": [
+          {
+            "task": "参加季度总结会并准备10分钟汇报",
+            "deadline_raw": "11月25日9:30",
+            "deadline_iso": "2026-11-25T09:30"
+          }
+        ]
+      },
+      "parse_ok": true
+    },
+    {
+      "id": 20,
+      "model": "deepseek-v4.1-flash",
+      "latency_sec": 1.605,
+      "prompt_tokens": 433,
+      "completion_tokens": 205,
+      "raw_content": "{\"intent\":\"meeting\",\"has_action\":true,\"items\":[{\"task\":\"参加站会（地点不变，约15分钟，请相互提醒）\",\"deadline_raw\":\"明天上午9:15\",\"deadline_iso\":\"2026-11-06T09:15\"}]}",
+      "parsed": {
+        "intent": "meeting",
+        "has_action": true,
+        "items": [
+          {
+            "task": "参加站会（地点不变，约15分钟，请相互提醒）",
+            "deadline_raw": "明天上午9:15",
+            "deadline_iso": "2026-11-06T09:15"
+          }
+        ]
+      },
+      "parse_ok": true
+    },
+    {
+      "id": 21,
+      "model": "deepseek-v4.1-flash",
+      "latency_sec": 5.837,
+      "prompt_tokens": 433,
+      "completion_tokens": 1092,
+      "raw_content": "{\"intent\":\"meeting\",\"has_action\":true,\"items\":[{\"task\":\"参加下周三15:00的对接会，确认联调计划\",\"deadline_raw\":\"下周三15:00\",\"deadline_iso\":\"2026-11-11T15:00\"},{\"task\":\"如时间冲突，今天内回复发件人调整\",\"deadline_raw\":\"今天内\",\"deadline_iso\":\"2026-11-05\"}]}",
+      "parsed": {
+        "intent": "meeting",
+        "has_action": true,
+        "items": [
+          {
+            "task": "参加下周三15:00的对接会，确认联调计划",
+            "deadline_raw": "下周三15:00",
+            "deadline_iso": "2026-11-11T15:00"
+          },
+          {
+            "task": "如时间冲突，今天内回复发件人调整",
+            "deadline_raw": "今天内",
+            "deadline_iso": "2026-11-05"
+          }
+        ]
+      },
+      "parse_ok": true
+    },
+    {
+      "id": 22,
+      "model": "deepseek-v4.1-flash",
+      "latency_sec": 2.246,
+      "prompt_tokens": 432,
+      "completion_tokens": 294,
+      "raw_content": "{\"intent\": \"meeting\", \"has_action\": true, \"items\": [{\"task\": \"参加新员工培训会（提前10分钟到场）\", \"deadline_raw\": \"11月16日10:00\", \"deadline_iso\": \"2026-11-16T10:00\"}]}",
+      "parsed": {
+        "intent": "meeting",
+        "has_action": true,
+        "items": [
+          {
+            "task": "参加新员工培训会（提前10分钟到场）",
+            "deadline_raw": "11月16日10:00",
+            "deadline_iso": "2026-11-16T10:00"
+          }
+        ]
+      },
+      "parse_ok": true
+    },
+    {
+      "id": 23,
+      "model": "deepseek-v4.1-flash",
+      "latency_sec": 1.864,
+      "prompt_tokens": 432,
+      "completion_tokens": 241,
+      "raw_content": "{\"intent\": \"meeting\", \"has_action\": true, \"items\": [{\"task\": \"参加临时线上会议（讨论线上故障）\", \"deadline_raw\": \"今天16:30\", \"deadline_iso\": \"2026-11-05T16:30\"}, {\"task\": \"回复邮件确认收到\", \"deadline_raw\": \"立即\", \"deadline_iso\": null}]}",
+      "parsed": {
+        "intent": "meeting",
+        "has_action": true,
+        "items": [
+          {
+            "task": "参加临时线上会议（讨论线上故障）",
+            "deadline_raw": "今天16:30",
+            "deadline_iso": "2026-11-05T16:30"
+          },
+          {
+            "task": "回复邮件确认收到",
+            "deadline_raw": "立即",
+            "deadline_iso": null
+          }
+        ]
+      },
+      "parse_ok": true
+    },
+    {
+      "id": 24,
+      "model": "deepseek-v4.1-flash",
+      "latency_sec": 1.895,
+      "prompt_tokens": 432,
+      "completion_tokens": 272,
+      "raw_content": "{\"intent\": \"meeting\", \"has_action\": true, \"items\": [{\"task\": \"参加迭代复盘会\", \"deadline_raw\": \"本周五16:00\", \"deadline_iso\": \"2026-11-06T16:00\"}, {\"task\": \"准备做得好与待改进项\", \"deadline_raw\": null, \"deadline_iso\": null}]}",
+      "parsed": {
+        "intent": "meeting",
+        "has_action": true,
+        "items": [
+          {
+            "task": "参加迭代复盘会",
+            "deadline_raw": "本周五16:00",
+            "deadline_iso": "2026-11-06T16:00"
+          },
+          {
+            "task": "准备做得好与待改进项",
+            "deadline_raw": null,
+            "deadline_iso": null
+          }
+        ]
+      },
+      "parse_ok": true
+    },
+    {
+      "id": 25,
+      "model": "deepseek-v4.1-flash",
+      "latency_sec": 0.942,
+      "prompt_tokens": 427,
+      "completion_tokens": 57,
+      "raw_content": "{\"intent\": \"general\", \"has_action\": false, \"items\": []}",
+      "parsed": {
+        "intent": "general",
+        "has_action": false,
+        "items": []
+      },
+      "parse_ok": true
+    },
+    {
+      "id": 26,
+      "model": "deepseek-v4.1-flash",
+      "latency_sec": 0.897,
+      "prompt_tokens": 425,
+      "completion_tokens": 28,
+      "raw_content": "{\"intent\": \"general\", \"has_action\": false, \"items\": []}",
+      "parsed": {
+        "intent": "general",
+        "has_action": false,
+        "items": []
+      },
+      "parse_ok": true
+    },
+    {
+      "id": 27,
+      "model": "deepseek-v4.1-flash",
+      "latency_sec": 2.356,
+      "prompt_tokens": 425,
+      "completion_tokens": 230,
+      "raw_content": "{\"intent\": \"meeting\", \"has_action\": true, \"items\": [{\"task\": \"到楼下大堂一起去吃饭\", \"deadline_raw\": \"12点\", \"deadline_iso\": \"2026-11-05T12:00\"}]}",
+      "parsed": {
+        "intent": "meeting",
+        "has_action": true,
+        "items": [
+          {
+            "task": "到楼下大堂一起去吃饭",
+            "deadline_raw": "12点",
+            "deadline_iso": "2026-11-05T12:00"
+          }
+        ]
+      },
+      "parse_ok": true
+    },
+    {
+      "id": 28,
+      "model": "deepseek-v4.1-flash",
+      "latency_sec": 1.927,
+      "prompt_tokens": 429,
+      "completion_tokens": 162,
+      "raw_content": "{\"intent\": \"general\", \"has_action\": false, \"items\": []}",
+      "parsed": {
+        "intent": "general",
+        "has_action": false,
+        "items": []
+      },
+      "parse_ok": true
+    },
+    {
+      "id": 29,
+      "model": "deepseek-v4.1-flash",
+      "latency_sec": 0.925,
+      "prompt_tokens": 423,
+      "completion_tokens": 39,
+      "raw_content": "{\"intent\": \"general\", \"has_action\": false, \"items\": []}",
+      "parsed": {
+        "intent": "general",
+        "has_action": false,
+        "items": []
+      },
+      "parse_ok": true
+    },
+    {
+      "id": 30,
+      "model": "deepseek-v4.1-flash",
+      "latency_sec": 1.483,
+      "prompt_tokens": 429,
+      "completion_tokens": 103,
+      "raw_content": "{\"intent\": \"general\", \"has_action\": false, \"items\": []}",
+      "parsed": {
+        "intent": "general",
+        "has_action": false,
+        "items": []
+      },
+      "parse_ok": true
+    },
+    {
+      "id": 31,
+      "model": "deepseek-v4.1-flash",
+      "latency_sec": 1.262,
+      "prompt_tokens": 426,
+      "completion_tokens": 102,
+      "raw_content": "{\"intent\": \"general\", \"has_action\": false, \"items\": []}",
+      "parsed": {
+        "intent": "general",
+        "has_action": false,
+        "items": []
+      },
+      "parse_ok": true
+    },
+    {
+      "id": 32,
+      "model": "deepseek-v4.1-flash",
+      "latency_sec": 1.076,
+      "prompt_tokens": 430,
+      "completion_tokens": 83,
+      "raw_content": "{\"intent\": \"general\", \"has_action\": false, \"items\": []}",
+      "parsed": {
+        "intent": "general",
+        "has_action": false,
+        "items": []
+      },
+      "parse_ok": true
+    }
+  ]
+}

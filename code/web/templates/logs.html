@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="panel">
+  <h2>智能体执行日志（最近 200 条）</h2>
+  <p class="muted">参数/结果默认折叠为一行，点击该单元格展开，再次点击收起。</p>
+  <table>
+    <thead><tr><th style="width:150px">时间</th><th style="width:70px">邮件</th>
+      <th style="width:120px">节点</th><th style="width:130px">动作</th>
+      <th>参数 / 结果</th><th style="width:64px">结果</th></tr></thead>
+    <tbody>
+    {% for l in logs %}
+    <tr>
+      <td class="muted">{{ l.ts }}</td>
+      <td>{{ l.email_id or "—" }}</td>
+      <td>{{ l.node }}</td>
+      <td>{{ l.action or "—" }}</td>
+      <td>
+        <div class="log-detail collapsed" onclick="toggleLog(this)">
+          {% if l.arguments %}参数: {{ l.arguments }}{% endif %}
+          {% if l.result %}{% if l.arguments %} ｜ {% endif %}结果: {{ l.result }}{% endif %}
+        </div>
+      </td>
+      <td>{% if l.success %}<span class="badge done">成功</span>
+        {% else %}<span class="badge failed">失败</span>{% endif %}</td>
+    </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<script>
+function toggleLog(el) {
+  el.classList.toggle("collapsed");
+  el.classList.toggle("open");
+}
+</script>
+{% endblock %}

@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="panel">
+  <h2>待确认写操作</h2>
+  {% if pending %}
+  <table>
+    <thead><tr><th>编号</th><th>工具</th><th>参数</th>
+      <th>生成时间</th><th>操作</th></tr></thead>
+    <tbody>
+    {% for c in pending %}
+    <tr>
+      <td>{{ c.id }}</td>
+      <td>{{ c.tool_name }}</td>
+      <td><span class="args">{{ c.arguments }}</span></td>
+      <td class="muted">{{ c.created_at }}</td>
+      <td>
+        <button class="btn sm ok" onclick="decide({{ c.id }}, true)">批准</button>
+        <button class="btn sm danger" onclick="decide({{ c.id }}, false)">拒绝</button>
+      </td>
+    </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% else %}<p class="muted">没有待确认的操作。</p>{% endif %}
+</div>
+
+<div class="panel">
+  <h2>历史确认记录</h2>
+  <table>
+    <thead><tr><th>编号</th><th>工具</th><th>状态</th>
+      <th>处理时间</th></tr></thead>
+    <tbody>
+    {% for c in history %}
+    <tr><td>{{ c.id }}</td><td>{{ c.tool_name }}</td>
+      <td><span class="badge {{ c.status }}">{{ c.status }}</span></td>
+      <td class="muted">{{ c.decided_at }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

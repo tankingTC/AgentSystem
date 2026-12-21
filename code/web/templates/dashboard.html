@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="panel">
+  <h2>系统可观测看板</h2>
+  <div class="grid2">
+    <p>模型调用次数：<b>{{ s.calls }}</b></p>
+    <p>工具调用成功率：<b>{{ s.tool_success_rate }}</b></p>
+    <p>输入 token：<b>{{ s.prompt_tokens }}</b></p>
+    <p>输出 token：<b>{{ s.completion_tokens }}</b></p>
+    <p>累计成本（元）：<b>{{ s.total_cost }}</b></p>
+    <p>平均延迟（秒）：<b>{{ s.avg_latency }}</b></p>
+  </div>
+</div>
+
+<div class="grid2">
+  <div class="panel">
+    <h3>邮件状态分布</h3>
+    <table><thead><tr><th>状态</th><th>数量</th></tr></thead><tbody>
+      {% for r in s.mail_status %}
+      <tr><td><span class="badge {{ r.status }}">{{ r.status }}</span></td>
+        <td>{{ r.n }}</td></tr>
+      {% endfor %}
+    </tbody></table>
+  </div>
+  <div class="panel">
+    <h3>工具调用分布</h3>
+    <table><thead><tr><th>工具</th><th>次数</th></tr></thead><tbody>
+      {% for r in s.tool_dist %}
+      <tr><td>{{ r.action }}</td><td>{{ r.n }}</td></tr>
+      {% endfor %}
+    </tbody></table>
+  </div>
+</div>
+
+<div class="panel">
+  <h3>按模型成本</h3>
+  <table><thead><tr><th>模型</th><th>调用数</th><th>成本</th></tr></thead><tbody>
+    {% for r in s.by_model %}
+    <tr><td>{{ r.model }}</td><td>{{ r.n }}</td><td>{{ r.cost }}</td></tr>
+    {% endfor %}
+  </tbody></table>
+</div>
+{% endblock %}

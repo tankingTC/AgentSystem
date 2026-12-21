@@ -1,0 +1,386 @@
+[
+  {
+    "id": 1,
+    "recv_date": "2026-11-05",
+    "sender": "hr@corp.com",
+    "subject": "关于调整冬季作息时间的通知",
+    "body": "各位同事：自11月9日起实行冬季作息，上午上班时间调整为8:30，下班时间为17:30，请知悉并相互转告。",
+    "intent": "notice",
+    "todos": []
+  },
+  {
+    "id": 2,
+    "recv_date": "2026-11-05",
+    "sender": "it@corp.com",
+    "subject": "系统本周六停机维护通知",
+    "body": "计划于本周六0:00至6:00对办公系统进行停机维护，期间系统无法登录，请提前保存工作，无需回复。",
+    "intent": "notice",
+    "todos": []
+  },
+  {
+    "id": 3,
+    "recv_date": "2026-11-05",
+    "sender": "admin@corp.com",
+    "subject": "办公楼消防演练通知",
+    "body": "定于11月12日下午15:00在办公楼开展消防演练，届时将有警报声，请保持镇定并配合疏散。",
+    "intent": "notice",
+    "todos": []
+  },
+  {
+    "id": 4,
+    "recv_date": "2026-11-05",
+    "sender": "finance@corp.com",
+    "subject": "关于报销截止时间的通知",
+    "body": "本年度费用报销受理截止至11月30日，逾期将并入下一年度处理，请大家留意时间节点。",
+    "intent": "notice",
+    "todos": []
+  },
+  {
+    "id": 5,
+    "recv_date": "2026-11-05",
+    "sender": "library@univ.edu",
+    "subject": "图书馆开放时间调整公告",
+    "body": "考试周期间图书馆延长开放至22:30，具体安排见官网，本公告仅供查阅。",
+    "intent": "notice",
+    "todos": []
+  },
+  {
+    "id": 6,
+    "recv_date": "2026-11-05",
+    "sender": "hr@corp.com",
+    "subject": "年度体检安排通知",
+    "body": "员工年度体检安排在11月17日至21日，请按部门预约时段前往体检中心。",
+    "intent": "notice",
+    "todos": []
+  },
+  {
+    "id": 7,
+    "recv_date": "2026-11-05",
+    "sender": "security@corp.com",
+    "subject": "加强门禁管理的通知",
+    "body": "即日起进入办公区须刷卡并配合核验，访客需登记，本通知长期有效。",
+    "intent": "notice",
+    "todos": []
+  },
+  {
+    "id": 8,
+    "recv_date": "2026-11-05",
+    "sender": "admin@corp.com",
+    "subject": "元旦放假安排通知",
+    "body": "根据国家安排，元旦放假1天，具体调休日程另行通知，请提前做好工作安排。",
+    "intent": "notice",
+    "todos": []
+  },
+  {
+    "id": 9,
+    "recv_date": "2026-11-05",
+    "sender": "pm@corp.com",
+    "subject": "请提交项目周报",
+    "body": "请在本周五17:00前把本周项目进展和下周计划整理成周报发给我，注意标注风险项。",
+    "intent": "todo",
+    "todos": [
+      {
+        "task": "提交项目周报",
+        "deadline_raw": "本周五17:00",
+        "deadline_iso": "2026-11-06T17:00"
+      }
+    ]
+  },
+  {
+    "id": 10,
+    "recv_date": "2026-11-05",
+    "sender": "leader@corp.com",
+    "subject": "修改方案第三版",
+    "body": "客户对预算部分有意见，麻烦下周三前完成方案修改并回传，我再统一汇报。",
+    "intent": "todo",
+    "todos": [
+      {
+        "task": "修改方案并回传",
+        "deadline_raw": "下周三前",
+        "deadline_iso": "2026-11-11"
+      }
+    ]
+  },
+  {
+    "id": 11,
+    "recv_date": "2026-11-05",
+    "sender": "finance@corp.com",
+    "subject": "请补充发票材料",
+    "body": "你的报销单缺少住宿发票，请于11月10日前补交到财务室，否则无法入账。",
+    "intent": "todo",
+    "todos": [
+      {
+        "task": "补交住宿发票",
+        "deadline_raw": "11月10日前",
+        "deadline_iso": "2026-11-10"
+      }
+    ]
+  },
+  {
+    "id": 12,
+    "recv_date": "2026-11-05",
+    "sender": "qa@corp.com",
+    "subject": "回归测试待确认",
+    "body": "新版本已部署测试环境，请在月底前完成核心流程回归测试并提交缺陷清单。",
+    "intent": "todo",
+    "todos": [
+      {
+        "task": "完成回归测试并提交缺陷清单",
+        "deadline_raw": "月底前",
+        "deadline_iso": "2026-11-30"
+      }
+    ]
+  },
+  {
+    "id": 13,
+    "recv_date": "2026-11-05",
+    "sender": "mentor@univ.edu",
+    "subject": "开题材料请尽快确认",
+    "body": "开题报告我已批注，请明天下午3点前确认修改意见并回我一版，以便安排评审。",
+    "intent": "todo",
+    "todos": [
+      {
+        "task": "确认开题修改意见并回传",
+        "deadline_raw": "明天下午3点前",
+        "deadline_iso": "2026-11-06T15:00"
+      }
+    ]
+  },
+  {
+    "id": 14,
+    "recv_date": "2026-11-05",
+    "sender": "client@corp.com",
+    "subject": "合同条款核对",
+    "body": "附件合同请核对第五条付款条款，下周五前给我反馈，确认无误后走盖章流程。",
+    "intent": "todo",
+    "todos": [
+      {
+        "task": "核对合同条款并反馈",
+        "deadline_raw": "下周五前",
+        "deadline_iso": "2026-11-13"
+      }
+    ]
+  },
+  {
+    "id": 15,
+    "recv_date": "2026-11-05",
+    "sender": "dev@corp.com",
+    "subject": "接口文档更新",
+    "body": "请在本周三下班前更新用户中心接口文档并同步到知识库，前端还在等字段说明。",
+    "intent": "todo",
+    "todos": [
+      {
+        "task": "更新接口文档并同步",
+        "deadline_raw": "本周三下班前",
+        "deadline_iso": "2026-11-05T18:00"
+      }
+    ]
+  },
+  {
+    "id": 16,
+    "recv_date": "2026-11-05",
+    "sender": "hr@corp.com",
+    "subject": "培训报名表",
+    "body": "请有意参加技能培训的同事在11月20日前完成线上报名，名额有限先到先得。",
+    "intent": "todo",
+    "todos": [
+      {
+        "task": "完成培训线上报名",
+        "deadline_raw": "11月20日前",
+        "deadline_iso": "2026-11-20"
+      }
+    ]
+  },
+  {
+    "id": 17,
+    "recv_date": "2026-11-05",
+    "sender": "pm@corp.com",
+    "subject": "项目周会邀请",
+    "body": "定于本周五10:00在3号会议室召开项目周会，议题为进度同步与风险评审，请准时参加。",
+    "intent": "meeting",
+    "todos": [
+      {
+        "task": "参加项目周会",
+        "deadline_raw": "本周五10:00",
+        "deadline_iso": "2026-11-06T10:00"
+      }
+    ]
+  },
+  {
+    "id": 18,
+    "recv_date": "2026-11-05",
+    "sender": "leader@corp.com",
+    "subject": "需求评审会通知",
+    "body": "下周一14:00在腾讯会议进行需求评审，请提前阅读附件需求文档并准备意见。",
+    "intent": "meeting",
+    "todos": [
+      {
+        "task": "参加需求评审会",
+        "deadline_raw": "下周一14:00",
+        "deadline_iso": "2026-11-09T14:00"
+      }
+    ]
+  },
+  {
+    "id": 19,
+    "recv_date": "2026-11-05",
+    "sender": "admin@corp.com",
+    "subject": "季度总结会",
+    "body": "11月25日9:30在大会议室召开季度总结会，各部门负责人需准备10分钟汇报。",
+    "intent": "meeting",
+    "todos": [
+      {
+        "task": "参加季度总结会并汇报",
+        "deadline_raw": "11月25日9:30",
+        "deadline_iso": "2026-11-25T09:30"
+      }
+    ]
+  },
+  {
+    "id": 20,
+    "recv_date": "2026-11-05",
+    "sender": "pm@corp.com",
+    "subject": "站会改期通知",
+    "body": "明日站会改到明天上午9:15，地点不变，时长约15分钟，请相互提醒。",
+    "intent": "meeting",
+    "todos": [
+      {
+        "task": "参加站会",
+        "deadline_raw": "明天上午9:15",
+        "deadline_iso": "2026-11-06T09:15"
+      }
+    ]
+  },
+  {
+    "id": 21,
+    "recv_date": "2026-11-05",
+    "sender": "client@corp.com",
+    "subject": "对接会议安排",
+    "body": "建议下周三15:00开一次对接会确认联调计划，如时间冲突请今天内回复我调整。",
+    "intent": "meeting",
+    "todos": [
+      {
+        "task": "参加对接会",
+        "deadline_raw": "下周三15:00",
+        "deadline_iso": "2026-11-11T15:00"
+      }
+    ]
+  },
+  {
+    "id": 22,
+    "recv_date": "2026-11-05",
+    "sender": "hr@corp.com",
+    "subject": "新员工培训会",
+    "body": "11月16日10:00在培训室举行新员工培训会，请相关人员提前10分钟到场。",
+    "intent": "meeting",
+    "todos": [
+      {
+        "task": "参加新员工培训会",
+        "deadline_raw": "11月16日10:00",
+        "deadline_iso": "2026-11-16T10:00"
+      }
+    ]
+  },
+  {
+    "id": 23,
+    "recv_date": "2026-11-05",
+    "sender": "leader@corp.com",
+    "subject": "紧急线上会议",
+    "body": "今天16:30临时拉一个线上会议讨论线上故障，请相关同学立即入会，收到请回复。",
+    "intent": "meeting",
+    "todos": [
+      {
+        "task": "参加紧急线上会议",
+        "deadline_raw": "今天16:30",
+        "deadline_iso": "2026-11-05T16:30"
+      }
+    ]
+  },
+  {
+    "id": 24,
+    "recv_date": "2026-11-05",
+    "sender": "pm@corp.com",
+    "subject": "迭代复盘会",
+    "body": "本周五16:00在5号会议室召开迭代复盘会，请各自准备做得好与待改进项。",
+    "intent": "meeting",
+    "todos": [
+      {
+        "task": "参加迭代复盘会",
+        "deadline_raw": "本周五16:00",
+        "deadline_iso": "2026-11-06T16:00"
+      }
+    ]
+  },
+  {
+    "id": 25,
+    "recv_date": "2026-11-05",
+    "sender": "colleague@corp.com",
+    "subject": "资料分享",
+    "body": "这是上次提到的技术资料，发你一份备用，有空看看就行，不用专门回复。",
+    "intent": "general",
+    "todos": []
+  },
+  {
+    "id": 26,
+    "recv_date": "2026-11-05",
+    "sender": "client@corp.com",
+    "subject": "感谢支持",
+    "body": "感谢上周的配合，项目推进很顺利，后续保持沟通，祝工作顺利。",
+    "intent": "general",
+    "todos": []
+  },
+  {
+    "id": 27,
+    "recv_date": "2026-11-05",
+    "sender": "colleague@corp.com",
+    "subject": "午餐约一下",
+    "body": "中午要不要一起去楼下吃饭？12点大堂见，想吃什么随时说。",
+    "intent": "general",
+    "todos": []
+  },
+  {
+    "id": 28,
+    "recv_date": "2026-11-05",
+    "sender": "friend@univ.edu",
+    "subject": "近况问候",
+    "body": "好久不见，最近忙不忙？周末有空的话出来聚一下，看到消息回我即可。",
+    "intent": "general",
+    "todos": []
+  },
+  {
+    "id": 29,
+    "recv_date": "2026-11-05",
+    "sender": "leader@corp.com",
+    "subject": "收到，辛苦了",
+    "body": "材料我看过了，没有问题，先这样，后续有需要我再找你。",
+    "intent": "general",
+    "todos": []
+  },
+  {
+    "id": 30,
+    "recv_date": "2026-11-05",
+    "sender": "colleague@corp.com",
+    "subject": "会议纪要存档",
+    "body": "附上昨天会议的纪要供存档参考，里面没有需要你处理的事项，知悉即可。",
+    "intent": "general",
+    "todos": []
+  },
+  {
+    "id": 31,
+    "recv_date": "2026-11-05",
+    "sender": "client@corp.com",
+    "subject": "咨询产品信息",
+    "body": "想了解一下贵司产品的报价区间，方便的话简单介绍一下，暂不需要正式方案。",
+    "intent": "general",
+    "todos": []
+  },
+  {
+    "id": 32,
+    "recv_date": "2026-11-05",
+    "sender": "colleague@corp.com",
+    "subject": "文件已找到",
+    "body": "你要找的模板在共享盘公共目录里，我顺手发你一份，不用再找了。",
+    "intent": "general",
+    "todos": []
+  }
+]
