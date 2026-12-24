@@ -1,15 +1,18 @@
 {% extends "base.html" %}
 {% block content %}
+<div class="back-bar">
+  <a class="btn ghost sm" href="/">← 返回邮件列表</a>
+</div>
 <div class="panel">
   <h2>{{ mail.subject }}
     <button class="btn sm" style="float:right" onclick="runEmail({{ mail.id }})">重新智能处理</button>
   </h2>
   <p class="muted">发件人：{{ mail.sender }} ｜ 接收时间：{{ mail.recv_date }}
-    ｜ 金标准意图：<span class="badge gold">{{ mail.gold_intent }}</span>
+    ｜ 金标准意图：<span class="badge gold">{{ mail.gold_intent|zh_intent }}</span>
     ｜ 系统意图：
-    {% if mail.intent %}<span class="badge {{ mail.intent }}">{{ mail.intent }}</span>
+    {% if mail.intent %}<span class="badge {{ mail.intent }}">{{ mail.intent|zh_intent }}</span>
     {% else %}未分类{% endif %}
-    ｜ 状态：<span class="badge {{ mail.status }}">{{ mail.status }}</span></p>
+    ｜ 状态：<span class="badge {{ mail.status }}">{{ mail.status|zh_email }}</span></p>
 
   <h3>AI 摘要
     <button class="btn sm" onclick="streamSummary({{ mail.id }})">流式生成</button>
@@ -41,7 +44,7 @@
     {% for m in own_memories %}
     <div class="mem-item">
       <div class="mem-head">
-        <span class="badge {{ m.mem_type }}">{{ {'working':'工作记忆','episodic':'情景记忆','longterm':'长期记忆'}.get(m.mem_type, m.mem_type) }}</span>
+        <span class="badge {{ m.mem_type }}">{{ m.mem_type|zh_mem }}</span>
         <span class="muted">权重 {{ '%.2f'|format(m.weight) }}</span>
       </div>
       <div class="mem-text">{{ m.chunk_text }}</div>
@@ -67,8 +70,8 @@
     <table><thead><tr><th>任务</th><th>截止时间</th><th>状态</th></tr></thead><tbody>
       {% for t in todos %}
       <tr><td>{{ t.task }}</td>
-        <td class="mono">{{ t.deadline_iso or "—" }}</td>
-        <td><span class="badge {{ t.status }}">{{ t.status }}</span></td></tr>
+        <td>{{ t.deadline_iso|dt if t.deadline_iso else "—" }}</td>
+        <td><span class="badge {{ t.status }}">{{ t.status|zh_todo }}</span></td></tr>
       {% endfor %}
     </tbody></table>
     {% else %}<p class="muted">无</p>{% endif %}
@@ -78,7 +81,7 @@
     <table><thead><tr><th>任务</th><th>原始表达</th><th>金标准时间</th></tr></thead><tbody>
       {% for t in gold_todos %}
       <tr><td>{{ t.task }}</td><td>{{ t.deadline_raw }}</td>
-        <td class="mono">{{ t.gold_deadline_iso }}</td></tr>
+        <td>{{ t.gold_deadline_iso|dt }}</td></tr>
       {% endfor %}
     </tbody></table>
     {% else %}<p class="muted">无</p>{% endif %}
@@ -91,7 +94,7 @@
       {% for c in confirms %}
       <tr><td>{{ c.tool_name }}</td>
         <td><span class="args">{{ c.arguments }}</span></td>
-        <td><span class="badge {{ c.status }}">{{ c.status }}</span></td></tr>
+        <td><span class="badge {{ c.status }}">{{ c.status|zh_confirm }}</span></td></tr>
       {% endfor %}
     </tbody></table>
     {% else %}<p class="muted">无</p>{% endif %}

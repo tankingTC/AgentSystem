@@ -14,6 +14,22 @@ from tools import memory
 router = APIRouter()
 templates = Jinja2Templates(directory="web/templates")
 
+# 注册中文标签与时间友好化过滤器（英文枚举仍用于 badge 的 class 与逻辑）
+from web import labels, timefmt  # noqa: E402
+templates.env.filters.update({
+    "zh_intent": labels.zh_intent,
+    "zh_email": labels.zh_email,
+    "zh_todo": labels.zh_todo,
+    "zh_confirm": labels.zh_confirm,
+    "zh_draft": labels.zh_draft,
+    "zh_mem": labels.zh_mem,
+    "zh_remind": labels.zh_remind,
+    "zh_kind": labels.zh_kind,
+    "zh_source": labels.zh_source,
+    "dt": timefmt.friendly,
+    "rel": timefmt.relative,
+})
+
 
 # ---------- 页面 ----------
 
@@ -33,15 +49,29 @@ def page_settings(request: Request):
         context={"s": load(), "active": "settings"})
 
 
+INTENT_VALUES = ("notice", "todo", "meeting", "general")
+EMAIL_STATUS_VALUES = ("received", "processing", "waiting_confirm",
+                       "processed", "done")
+
+
 @router.get("/")
-def page_emails(request: Request):
+def page_emails(request: Request, q: str = "", intent: str = "",
+                status: str = "", account: str = ""):
+    from web.mail_board import build_sections
+    filters = {"q": q, "intent": intent, "status": status, "account": account}
+    sections, total = build_sections(filters)
     with get_conn() as conn:
-        emails = conn.execute(
-            "SELECT * FROM emails ORDER BY id"
+        accounts = conn.execute(
+            "SELECT id,label,provider,email_addr FROM mail_accounts ORDER BY id"
         ).fetchall()
+    active_filter = bool((q or "").strip() or intent or status or account)
     return templates.TemplateResponse(
         request=request, name="emails.html",
-        context={"emails": emails, "active": "emails"}
+        context={"sections": sections, "total": total, "accounts": accounts,
+                 "active": "emails",
+                 "filters": {"q": (q or "").strip(), "intent": intent,
+                             "status": status, "account": account,
+                             "active": active_filter}},
     )
 
 
@@ -81,39 +111,56 @@ def page_email_detail(request: Request, email_id: int):
 
 @router.get("/todos")
 def page_todos(request: Request):
+    from web.todo_view import group_todos
     with get_conn() as conn:
         todos = conn.execute(
             """SELECT t.*, e.subject FROM todos t
                LEFT JOIN emails e ON e.id=t.email_id
                WHERE t.source='agent' ORDER BY t.deadline_iso"""
         ).fetchall()
+    groups = group_todos(todos)
     return templates.TemplateResponse(
         request=request, name="todos.html",
-        context={"todos": todos, "active": "todos"}
+        context={"todos": todos, "groups": groups, "active": "todos"}
     )
 
 
 @router.get("/calendar")
-def page_calendar(request: Request):
+def page_calendar(request: Request, view: str = "month", date: str = ""):
+    from web.calendar_util import parse_anchor, calendar_model
     with get_conn() as conn:
         events = conn.execute(
             "SELECT * FROM calendar_events ORDER BY start_time"
         ).fetchall()
+    anchor = parse_anchor(date)
+    cal = calendar_model(events, view, anchor)
     return templates.TemplateResponse(
         request=request, name="calendar.html",
-        context={"events": events, "active": "calendar"}
+        context={"cal": cal, "events": events, "active": "calendar"}
     )
 
 
 @router.get("/confirms")
 def page_confirms(request: Request):
+    from web.confirm_view import describe_confirm, tool_cn
     with get_conn() as conn:
-        pending = conn.execute(
+        pending_rows = conn.execute(
             "SELECT * FROM confirm_requests WHERE status='pending' ORDER BY id"
         ).fetchall()
-        history = conn.execute(
-            "SELECT * FROM confirm_requests WHERE status!='pending' ORDER BY id DESC LIMIT 30"
+        history_rows = conn.execute(
+            "SELECT * FROM confirm_requests WHERE status!='pending' "
+            "ORDER BY id DESC LIMIT 30"
         ).fetchall()
+    pending = []
+    for r in pending_rows:
+        d = dict(r)
+        d["_view"] = describe_confirm(r["tool_name"], r["arguments"])
+        pending.append(d)
+    history = []
+    for r in history_rows:
+        d = dict(r)
+        d["_tool_cn"] = tool_cn(r["tool_name"])
+        history.append(d)
     return templates.TemplateResponse(
         request=request, name="confirms.html",
         context={"pending": pending, "history": history,
@@ -158,6 +205,27 @@ def health():
     return {"status": "ok", "mode": MODE, "llm_enabled": use_llm()}
 
 
+@router.get("/api/counts")
+def api_counts():
+    """导航角标数据：待确认、未完成待办、到点提醒数量。"""
+    from services.reminder_service import scan_due
+    scan_due()  # 先按需扫描，保证到点提醒状态最新
+    with get_conn() as conn:
+        pending_confirm = conn.execute(
+            "SELECT COUNT(*) FROM confirm_requests WHERE status='pending'"
+        ).fetchone()[0]
+        open_todo = conn.execute(
+            "SELECT COUNT(*) FROM todos WHERE source='agent' AND status!='done'"
+        ).fetchone()[0]
+        due_reminder = conn.execute(
+            "SELECT COUNT(*) FROM calendar_events WHERE kind='reminder' "
+            "AND remind_status='fired'"
+        ).fetchone()[0]
+    return {"pending_confirm": pending_confirm,
+            "open_todo": open_todo,
+            "due_reminder": due_reminder}
+
+
 @router.get("/api/remote-models")
 def api_remote_models():
     try:
@@ -172,6 +240,91 @@ async def api_save_settings(request: Request):
     payload = await request.json()
     from app_settings import save
     return save(payload)
+
+
+# ---------- 多邮箱账户管理 ----------
+
+@router.get("/api/mail-providers")
+def api_mail_providers():
+    """服务商预设：供设置页下拉与自动填充。"""
+    from ingestion.providers import provider_list
+    return {"providers": provider_list()}
+
+
+@router.get("/api/mail-accounts")
+def api_list_accounts():
+    from services.account_service import list_accounts
+    return {"accounts": list_accounts()}
+
+
+@router.post("/api/mail-accounts")
+async def api_create_account(request: Request):
+    from services.account_service import create_account
+    payload = await request.json()
+    auth_code = payload.pop("auth_code", "") or ""
+    if not auth_code:
+        return JSONResponse({"error": "请填写邮箱授权码"}, status_code=400)
+    try:
+        account_id = create_account(payload, auth_code)
+    except (KeyError, ValueError) as exc:
+        return JSONResponse({"error": str(exc)}, status_code=400)
+    return JSONResponse({"id": account_id}, status_code=201)
+
+
+@router.put("/api/mail-accounts/{account_id}")
+async def api_update_account(account_id: int, request: Request):
+    from services.account_service import update_account
+    payload = await request.json()
+    auth_code = payload.pop("auth_code", None)
+    ok = update_account(account_id, payload, auth_code)
+    if not ok:
+        return JSONResponse({"error": "账户不存在"}, status_code=404)
+    return JSONResponse({"id": account_id, "updated": True})
+
+
+@router.delete("/api/mail-accounts/{account_id}")
+def api_delete_account(account_id: int):
+    from services.account_service import delete_account
+    if not delete_account(account_id):
+        return JSONResponse({"error": "账户不存在"}, status_code=404)
+    return JSONResponse({"id": account_id, "deleted": True})
+
+
+@router.post("/api/mail-accounts/sync")
+def api_sync_all_accounts():
+    """手动同步全部启用账户。"""
+    from services.mail_sync_service import sync_all
+    return {"results": sync_all()}
+
+
+@router.post("/api/mail-accounts/{account_id}/sync")
+def api_sync_one_account(account_id: int):
+    """手动同步单个账户。"""
+    from services.mail_sync_service import sync_account
+    return sync_account(account_id)
+
+
+@router.post("/api/mail-accounts/test")
+async def api_test_account(request: Request):
+    """测试 IMAP 连接：带 account_id 用已存凭据，否则用临时表单数据。"""
+    from services import account_service
+    payload = await request.json()
+    if payload.get("account_id"):
+        saved = account_service.get_raw_account(int(payload["account_id"]))
+        if saved is None:
+            return JSONResponse({"ok": False, "message": "账户不存在"},
+                                status_code=404)
+        return account_service.test_connection(
+            saved["imap_host"], saved["imap_port"], bool(saved["imap_ssl"]),
+            saved["email_addr"], saved["auth_code"])
+    try:
+        return account_service.test_connection(
+            payload["imap_host"], int(payload["imap_port"]),
+            bool(payload["imap_ssl"]),
+            payload["email_addr"], payload["auth_code"])
+    except (KeyError, TypeError) as exc:
+        return JSONResponse({"ok": False, "message": f"参数不完整：{exc}"},
+                            status_code=400)
 
 
 @router.post("/api/emails/{email_id}/smart-reply")
@@ -241,6 +394,32 @@ def api_stream(email_id: int):
     return StreamingResponse(gen(), media_type="text/event-stream")
 
 
+@router.get("/api/emails/{email_id}/process")
+async def api_process(email_id: int):
+    """SSE 过程流：实时推送该邮件的状态机节点，直到 run_end 或客户端断开。"""
+    import asyncio
+    from services.event_bus import bus
+
+    channel = str(email_id)
+    queue = bus.subscribe(channel)
+
+    async def gen():
+        try:
+            while True:
+                try:
+                    event = await asyncio.wait_for(queue.get(), timeout=15)
+                except asyncio.TimeoutError:
+                    yield ": keepalive\n\n"
+                    continue
+                yield "data: " + json.dumps(event, ensure_ascii=False) + "\n\n"
+                if event.get("node") == "__run_end__":
+                    break
+        finally:
+            bus.unsubscribe(channel, queue)
+
+    return StreamingResponse(gen(), media_type="text/event-stream")
+
+
 @router.post("/api/emails/{email_id}/run")
 def api_run(email_id: int):
     try:
@@ -253,13 +432,45 @@ def api_run(email_id: int):
 
 @router.post("/api/confirms/{confirm_id}/decide")
 def api_decide(confirm_id: int, body: dict):
+    from web.confirm_view import describe_result
     approve = bool(body.get("approve"))
     try:
-        return JSONResponse(
-            state_machine.decide(confirm_id, approve)
-        )
+        data = state_machine.decide(confirm_id, approve)
     except Exception as exc:  # noqa: BLE001
         return JSONResponse({"error": str(exc)}, status_code=400)
+    data["feedback"] = describe_result(
+        data["tool_name"], data["result"], approve)
+    return JSONResponse(data)
+
+
+@router.post("/api/confirms/batch")
+def api_batch_decide(body: dict):
+    """批量批准/拒绝：逐条调用 decide，保留每条独立确认与执行语义。
+
+    单条失败不中断整批，结果按成功 / 失败分组返回。
+    """
+    raw_ids = body.get("ids") or []
+    approve = bool(body.get("approve"))
+    done, failed, items = [], [], []
+    for raw in raw_ids:
+        try:
+            cid = int(raw)
+        except (TypeError, ValueError):
+            failed.append({"id": raw, "error": "编号无效"})
+            continue
+        try:
+            res = state_machine.decide(cid, approve)
+        except (KeyError, ValueError) as exc:
+            failed.append({"id": cid, "error": str(exc)})
+            continue
+        done.append(cid)
+        items.append({"confirm_id": cid,
+                      "feedback": describe_result(
+                          res["tool_name"], res["result"], approve)})
+    return JSONResponse(
+        {"approve": approve, "done": done, "failed": failed, "items": items,
+         "done_count": len(done), "failed_count": len(failed)}
+    )
 
 
 @router.post("/api/todos/{todo_id}/status")

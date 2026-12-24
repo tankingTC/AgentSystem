@@ -8,30 +8,39 @@
 
 | 层 | 技术 |
 | --- | --- |
-| 语言 / 存储 | Python 3.13、SQLite（标准库，版本化迁移） |
+| 语言 / 环境 / 存储 | Python 3.13（uv 管理）、SQLite（标准库，版本化迁移） |
 | Web | FastAPI、Jinja2、原生 HTML/CSS/JS、SSE 流式 |
 | 智能体 | 自研多轮 ReAct 状态机（Plan-Act-Observe-Reflect，对应 LangGraph 思想） |
 | 大模型 | OpenAI 兼容接口（httpx），多模型路由、函数调用、嵌入、熔断降级 |
 | RAG | 关键词+向量混合检索、查询改写、重排序、三层记忆、摘要沉淀 |
 | 安全 | 登录认证、提示注入防护、敏感脱敏、固定窗口限流 |
 
-依赖见 `requirements.txt`，安装：`python -m pip install -r requirements.txt`
+依赖由 `AgentSystem/pyproject.toml` 声明并由 `uv.lock` 锁定。首次使用在 `AgentSystem` 目录执行 `uv sync`；`requirements.txt` 由 `uv.lock` 导出，供 Docker / pip 兼容使用。
 
 ## 二、快速开始
 
-所有命令在 `code/` 目录下执行：
+所有命令在 `AgentSystem/` 目录下执行：
 
 ```powershell
-# 1. 建库并导入 32 封测试邮件（自动建表、迁移、索引）
-python -m scripts.init_db --reset
+# 1. 创建/同步 uv 虚拟环境（Python 3.13）
+uv sync
 
-# 2. 启动工作台（默认仅监听 127.0.0.1）
-python app.py
+# 2. 建库并导入 32 封测试邮件（自动建表、迁移、索引）
+uv run --directory code python -m scripts.init_db --reset
+
+# 3. 启动工作台（默认仅监听 127.0.0.1）
+uv run --directory code python app.py
 ```
 
 浏览器打开 http://127.0.0.1:8000 ，点击邮件右侧「智能处理」，写操作进入
 「确认中心」，批准后执行；邮件详情页可点「流式生成」查看 SSE 实时摘要，
 全过程在「执行日志」审计，成本与指标在「看板」查看。
+
+接入真实邮箱（无需改代码、无需重启）：打开「设置 → 邮箱账户管理」，选择服务商
+（或直接输入邮箱，系统按后缀自动识别），填写邮箱与 IMAP/SMTP 授权码，先点
+「测试连接」验证，再保存；回到首页点板块右上角「同步」即可拉取真实邮件，每个
+账户一个板块。授权码仅存本地 SQLite 并脱敏回显，属本地演示级防护；不配置账户
+时系统始终使用本地演示数据，可完全离线运行。
 
 ## 三、核心优化能力
 
@@ -44,8 +53,20 @@ python app.py
 - **存储约束**：待办字符集合 Jaccard 去重（阈值 0.72）、日程区间重叠冲突检测。
 - **计量与可观测**：按模型单价估算 token 成本，看板聚合处理量、成功率、工具分布、
   平均延迟；LLM 客户端带熔断器（连续失败 5 次打开、冷却 30 秒半开）。
-- **真实邮件通道**：工厂按 `MAIL_SOURCE` 在 Mock 与 IMAP/SMTP 间切换，授权码登录、
-  完整 MIME 解析、UID 幂等拉取，无配置时自动回退 Mock，离线可演示。
+- **多邮箱账户管理**：账户（QQ/163/126/Gmail/Outlook/阿里/自定义）持久化到
+  `mail_accounts` 表，按邮箱后缀自动填充 IMAP/SMTP 参数；设置页支持增删改、
+  启用开关、授权码脱敏回显与「测试连接」（IMAP login 校验，不保存也可测）；
+  工厂按「账户表 → .env 单账户 → Mock」优先级取适配器，多账户互不影响。
+- **真实邮件同步与分板块**：手动触发同步，IMAP 按 UID 增量拉取、
+  `(account_id, message_uid)` 唯一索引去重，新邮件入库即自动打基础意图标签；
+  首页按启用账户动态生成板块（每个账户一个，含服务商、邮箱、数量、同步时间），
+  未配置时保留「本地演示」板块，Mock 与真实账户可共存，离线演示不被破坏。
+- **Agent 处理过程实时可视化**：日志写入时经可插拔钩子广播到进程内事件总线，
+  SSE 端点 `/api/emails/{id}/process` 以 `run_id` 为频道、线程安全推送；首页时间线
+  逐条点亮接收邮件→智能分析→动作规划→人工确认/工具调用→反思→完成，节点带状态、
+  时间戳与可展开参数，SSE 不可用时降级为结束后一次性渲染。
+- **真实邮件通道底座**：工厂按 `MAIL_SOURCE` 在 Mock 与 IMAP/SMTP 间切换，授权码
+  登录、完整 MIME 解析、UID 幂等拉取，无配置时自动回退 Mock，离线可演示。
 - **提醒闭环**：提醒与日程同表、用 kind 区分，按需扫描到点/逾期并汇总逾期待办，
   独立提醒中心支持标记完成，无需常驻进程。
 
@@ -84,14 +105,14 @@ python -m scripts.check_models
 ## 六、实验复现（真实结果，非 MOCK）
 
 ```powershell
-# 在 code/ 目录：逐封跑完整系统并自动确认，产出真实预测
-python -m scripts.run_pipeline
+# 在 AgentSystem/ 目录：逐封跑完整系统并自动确认，产出真实预测（会重建开发库）
+uv run --directory code python -m scripts.run_pipeline
 
-# 在项目根目录：指标绘图、消融实验、错误分析、LLM 评分
-python experiments\evaluate_real.py
-python experiments\ablation.py
-python experiments\error_analysis.py
-python experiments\judge_eval.py
+# 在 AgentSystem/ 目录：指标绘图、消融实验、错误分析、LLM 评分
+uv run --directory experiments python evaluate_real.py
+uv run --directory experiments python ablation.py
+uv run --directory experiments python error_analysis.py
+uv run --directory experiments python judge_eval.py
 ```
 
 真实结果（离线规则引擎，确定性可复现）：
@@ -111,7 +132,10 @@ MOCK，保留作对照，论文第 6 章引用 `figures/real/` 真实结果。
 
 ## 七、Docker 部署
 
+`code/requirements.txt` 由 `uv.lock` 导出，容器安装的版本与本地 uv 环境一致。
+
 ```powershell
+cd code
 docker build -t mail-agent .
 docker run -p 8000:8000 mail-agent
 ```
@@ -119,7 +143,8 @@ docker run -p 8000:8000 mail-agent
 ## 八、测试
 
 ```powershell
-python -m unittest discover -s tests
+# 在 AgentSystem/ 目录
+uv run --directory code python -m unittest discover -s tests
 ```
 
 共 20 个用例（含 5 个提醒服务测试），覆盖时间解析、工具校验与权限分级、确认拦截、
@@ -142,12 +167,12 @@ code/
 ├─ config.py         # 配置与厂商预设
 ├─ security/         # 认证、注入防护、脱敏、限流
 ├─ db/               # 建表脚本、迁移、索引、数据访问
-├─ ingestion/        # 数据接入层（Mock/IMAP/SMTP 适配器、工厂、解析）
-├─ services/         # 提醒扫描与汇总服务
+├─ ingestion/        # 数据接入层（Mock/IMAP/SMTP 适配器、工厂、服务商预设、解析）
+├─ services/         # 提醒扫描、账户管理、邮件同步、事件总线等服务
 ├─ intelligence/     # 提示词中心、输出守卫、LLM 客户端、离线引擎
 ├─ agent/            # 多轮 ReAct 状态机
 ├─ tools/            # 工具注册、7 工具、RAG 记忆、约束、计量
-├─ web/              # 工作台路由、模板、静态资源
+├─ web/              # 工作台路由、板块/视图组装、模板、静态资源
 ├─ scripts/          # 建库、检查、管线脚本
 └─ tests/            # 单元测试
 ```

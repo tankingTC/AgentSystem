@@ -58,6 +58,7 @@ def logout():
 @app.on_event("startup")
 def startup() -> None:
     init_schema()
+    import services.event_bus  # noqa: F401  注册日志事件钩子
     from agent.state_machine import recover_stuck
     recover_stuck()
 

@@ -200,6 +200,13 @@ def run(email_id: int) -> dict:
     if final_status == "done":
         log(email_id, "finish", action="done")
     _set_status(email_id, final_status)
+
+    # 显式结束事件（不入库）：通知 SSE 过程流关闭，覆盖 done 与 waiting_confirm
+    from services.event_bus import bus
+    bus.publish(str(email_id), {
+        "node": "__run_end__", "email_id": email_id,
+        "status": final_status, "success": True})
+
     return {"email_id": email_id, "intent": intent,
             "confidence": confidence, "summary": summary,
             "n_actions": len(actions), "n_confirm": n_confirm,
@@ -242,8 +249,8 @@ def decide(confirm_id: int, approve: bool, operator: str = "user") -> dict:
             _reflect(email_id, f"完成 {email.subject}",
                      [{"tool": req["tool_name"], "success": approve}], 1)
             log(email_id, "finish", action="done")
-    return {"confirm_id": confirm_id, "result": result,
-            "remaining": remaining}
+    return {"confirm_id": confirm_id, "tool_name": req["tool_name"],
+            "result": result, "remaining": remaining}
 
 
 # ---------- 崩溃恢复 ----------

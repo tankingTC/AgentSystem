@@ -57,6 +57,9 @@ def cost_summary() -> dict:
                FROM cost_records GROUP BY model""").fetchall()
         mails = conn.execute(
             """SELECT status, COUNT(*) n FROM emails GROUP BY status""").fetchall()
+        intent = conn.execute(
+            """SELECT intent, COUNT(*) n FROM emails
+               WHERE intent IS NOT NULL GROUP BY intent""").fetchall()
         tool_dist = conn.execute(
             """SELECT action, COUNT(*) n FROM agent_logs
                WHERE node='tool_call' GROUP BY action""").fetchall()
@@ -69,6 +72,7 @@ def cost_summary() -> dict:
         "avg_latency": round(agg["avg_latency"], 4),
         "by_model": [dict(r) for r in by_model],
         "mail_status": [dict(r) for r in mails],
+        "intent_dist": [dict(r) for r in intent],
         "tool_dist": [dict(r) for r in tool_dist],
         "tool_success_rate": round(success["ok"] / success["total"], 4)
         if success["total"] else 0.0,

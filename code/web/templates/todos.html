@@ -1,31 +1,46 @@
 {% extends "base.html" %}
 {% block content %}
 <div class="panel">
-  <h2>待办任务（系统抽取）</h2>
-  {% if todos %}
-  <table>
-    <thead><tr><th>任务</th><th>来源邮件</th><th>截止时间</th>
-      <th>状态</th><th>变更状态</th></tr></thead>
-    <tbody>
-    {% for t in todos %}
-    <tr>
-      <td>{{ t.task }}</td>
-      <td><a class="link" href="/emails/{{ t.email_id }}">{{ t.subject }}</a></td>
-      <td class="mono">{{ t.deadline_iso or "—" }}</td>
-      <td><span class="badge {{ t.status }}">{{ t.status }}</span></td>
-      <td>
-        <select onchange="changeTodoStatus({{ t.id }}, this.value)">
-          <option value="">选择状态…</option>
-          <option value="pending">pending</option>
-          <option value="in_progress">in_progress</option>
-          <option value="done">done</option>
-        </select>
-      </td>
-    </tr>
-    {% endfor %}
-    </tbody>
-  </table>
-  {% else %}<p class="muted">暂无系统待办，请先在邮件页执行智能处理。</p>{% endif %}
+  <h2>待办任务（系统抽取，共 {{ todos|length }} 项）</h2>
+  {% if groups %}
+  {% for g in groups %}
+  <div class="todo-group {{ g.key }}">
+    <h3 class="todo-group-title">
+      <span class="group-badge {{ g.key }}">{{ g.title }}</span>
+      <span class="muted">{{ g.rows|length }} 项</span>
+    </h3>
+    <table>
+      <thead><tr><th>任务</th><th>来源邮件</th><th>截止时间</th>
+        <th>状态</th><th>变更状态</th></tr></thead>
+      <tbody>
+      {% for t in g.rows %}
+      <tr class="todo-row" data-id="{{ t.id }}">
+        <td>{{ t.task }}</td>
+        <td><a class="link" href="/emails/{{ t.email_id }}">{{ t.subject }}</a></td>
+        <td>
+          {% if t.deadline_iso %}
+          <span>{{ t.deadline_iso|dt }}</span>
+          <span class="rel-tag {{ 'overdue' if (t.deadline_iso|rel)=='已逾期' }}">{{ t.deadline_iso|rel }}</span>
+          {% else %}—{% endif %}
+        </td>
+        <td><span class="badge {{ t.status }}">{{ t.status|zh_todo }}</span></td>
+        <td>
+          <select onchange="changeTodoStatus({{ t.id }}, this.value, this)">
+            <option value="">选择状态…</option>
+            <option value="pending">待处理</option>
+            <option value="in_progress">进行中</option>
+            <option value="done">已完成</option>
+          </select>
+        </td>
+      </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% endfor %}
+  {% else %}
+  <div class="empty"><span class="empty-icon">☰</span><p>暂无系统待办，请先在邮件页执行智能处理</p></div>
+  {% endif %}
   <p class="muted">状态变更属于写操作，提交后需在确认中心批准才会生效。</p>
 </div>
 {% endblock %}

@@ -1,6 +1,64 @@
 {% extends "base.html" %}
 {% block content %}
 <div class="panel">
+  <h2>邮箱账户管理</h2>
+  <p class="muted">配置真实 IMAP/SMTP 邮箱，保存后即可在首页同步收件箱。授权码仅在本地保存、界面脱敏显示，并非网页登录密码。</p>
+
+  <div id="account-list" class="account-list"></div>
+
+  <div class="account-form" id="account-form">
+    <h3 id="form-title">添加邮箱账户</h3>
+    <input type="hidden" id="af_id">
+    <div class="form-row">
+      <label>服务商</label>
+      <select id="af_provider" class="field"></select>
+    </div>
+    <div class="form-row">
+      <label>邮箱地址</label>
+      <input id="af_email" class="field" placeholder="name@example.com">
+    </div>
+    <div class="form-row">
+      <label>授权码</label>
+      <input id="af_auth" type="password" class="field" autocomplete="new-password"
+             placeholder="填写邮箱 IMAP/SMTP 授权码">
+    </div>
+    <div class="form-row">
+      <label>备注名</label>
+      <input id="af_label" class="field" placeholder="如：工作 QQ 邮箱（可留空）">
+    </div>
+    <details class="adv-box">
+      <summary>高级：IMAP / SMTP 服务器参数</summary>
+      <div class="form-row">
+        <label>IMAP 主机</label>
+        <input id="af_imap_host" class="field">
+      </div>
+      <div class="form-row">
+        <label>IMAP 端口 / SSL</label>
+        <input id="af_imap_port" type="number" class="field small">
+        <label class="inline-check"><input type="checkbox" id="af_imap_ssl"> SSL</label>
+      </div>
+      <div class="form-row">
+        <label>SMTP 主机</label>
+        <input id="af_smtp_host" class="field">
+      </div>
+      <div class="form-row">
+        <label>SMTP 端口 / SSL</label>
+        <input id="af_smtp_port" type="number" class="field small">
+        <label class="inline-check"><input type="checkbox" id="af_smtp_ssl"> SSL（不勾选走 STARTTLS）</label>
+      </div>
+    </details>
+    <div class="switch-row">
+      <label><input type="checkbox" id="af_enabled" checked> 启用该账户</label>
+    </div>
+    <div class="form-actions">
+      <button class="btn ghost" id="af_test">测试连接</button>
+      <button class="btn" id="af_save">保存账户</button>
+      <button class="btn ghost" id="af_cancel" style="display:none">取消编辑</button>
+    </div>
+  </div>
+</div>
+
+<div class="panel">
   <h2>系统设置</h2>
 
   <div class="form-row">
@@ -119,5 +177,203 @@ document.getElementById("save-btn").onclick = async () => {
 };
 
 loadModels();
+</script>
+
+<script>
+// ===== 多邮箱账户管理 =====
+let presetData = [];
+let accountsData = [];
+const $ = (id) => document.getElementById(id);
+
+function detectByEmail(addr) {
+  const domain = (addr || "").trim().toLowerCase().split("@")[1];
+  if (!domain) return "custom";
+  const hit = presetData.find((p) => p.domains.includes(domain));
+  return hit ? hit.key : "custom";
+}
+
+function fillPreset(key) {
+  const p = presetData.find((x) => x.key === key);
+  if (!p) return;
+  $("af_imap_host").value = p.imap_host;
+  $("af_imap_port").value = p.imap_port;
+  $("af_imap_ssl").checked = p.imap_ssl;
+  $("af_smtp_host").value = p.smtp_host;
+  $("af_smtp_port").value = p.smtp_port;
+  $("af_smtp_ssl").checked = p.smtp_ssl;
+}
+
+async function loadProviders() {
+  const r = await fetch("/api/mail-providers").then((x) => x.json());
+  presetData = r.providers || [];
+  $("af_provider").innerHTML = presetData
+    .map((p) => `<option value="${p.key}">${p.label}</option>`).join("");
+  fillPreset($("af_provider").value);
+}
+
+function renderAccounts() {
+  if (!accountsData.length) {
+    $("account-list").innerHTML =
+      '<div class="empty"><span class="empty-icon">✉</span><p>尚未配置邮箱账户，可在下方添加；未配置时使用本地演示数据</p></div>';
+    return;
+  }
+  $("account-list").innerHTML = accountsData.map((a) => `
+    <div class="account-card" data-id="${a.id}">
+      <div class="ac-head">
+        <strong>${a.provider_label}</strong>
+        <label class="ac-switch"><input type="checkbox" ${a.enabled ? "checked" : ""}
+          onchange="toggleEnabled(${a.id}, this.checked)">
+          ${a.enabled ? "已启用" : "已停用"}</label>
+      </div>
+      <div class="ac-line">邮箱：${a.email_addr}</div>
+      <div class="ac-line muted">${a.label ? "备注：" + a.label + " ｜ " : ""}
+        授权码：${a.auth_code} ｜ 同步：${a.last_sync_at || "未同步"}</div>
+      <div class="ac-actions">
+        <button class="btn sm" onclick="editAccount(${a.id})">编辑</button>
+        <button class="btn sm danger" onclick="deleteAccount(${a.id})">删除</button>
+      </div>
+    </div>`).join("");
+}
+
+async function loadAccounts() {
+  const r = await fetch("/api/mail-accounts").then((x) => x.json());
+  accountsData = r.accounts || [];
+  renderAccounts();
+}
+
+function resetForm() {
+  $("af_id").value = "";
+  $("form-title").textContent = "添加邮箱账户";
+  $("af_email").value = "";
+  $("af_auth").value = "";
+  $("af_label").value = "";
+  $("af_enabled").checked = true;
+  $("af_provider").value = "custom";
+  fillPreset("custom");
+  $("af_auth").placeholder = "填写邮箱 IMAP/SMTP 授权码";
+  $("af_cancel").style.display = "none";
+}
+
+function editAccount(id) {
+  const a = accountsData.find((x) => x.id === id);
+  if (!a) return;
+  $("af_id").value = a.id;
+  $("form-title").textContent = "编辑邮箱账户 #" + a.id;
+  $("af_provider").value = a.provider;
+  $("af_email").value = a.email_addr;
+  $("af_label").value = a.label || "";
+  $("af_imap_host").value = a.imap_host;
+  $("af_imap_port").value = a.imap_port;
+  $("af_imap_ssl").checked = a.imap_ssl;
+  $("af_smtp_host").value = a.smtp_host;
+  $("af_smtp_port").value = a.smtp_port;
+  $("af_smtp_ssl").checked = a.smtp_ssl;
+  $("af_enabled").checked = a.enabled;
+  $("af_auth").value = "";
+  $("af_auth").placeholder = "留空则不修改，当前授权码：" + a.auth_code;
+  $("af_cancel").style.display = "";
+  $("account-form").scrollIntoView({behavior: "smooth"});
+}
+
+function collectForm() {
+  return {
+    provider: $("af_provider").value,
+    email_addr: $("af_email").value.trim(),
+    label: $("af_label").value.trim(),
+    imap_host: $("af_imap_host").value.trim(),
+    imap_port: parseInt($("af_imap_port").value, 10),
+    imap_ssl: $("af_imap_ssl").checked,
+    smtp_host: $("af_smtp_host").value.trim(),
+    smtp_port: parseInt($("af_smtp_port").value, 10),
+    smtp_ssl: $("af_smtp_ssl").checked,
+    enabled: $("af_enabled").checked,
+  };
+}
+
+async function saveAccount() {
+  const id = $("af_id").value;
+  const body = collectForm();
+  if (!body.email_addr) return toast("请填写邮箱地址");
+  if (!body.imap_host || !body.smtp_host) return toast("请补全 IMAP/SMTP 主机");
+  const auth = $("af_auth").value;
+  if (!id && !auth) return toast("请填写授权码");
+  body.auth_code = auth;
+  const url = id ? `/api/mail-accounts/${id}` : "/api/mail-accounts";
+  const method = id ? "PUT" : "POST";
+  const resp = await fetch(url, {
+    method, headers: {"Content-Type": "application/json"},
+    body: JSON.stringify(body),
+  });
+  const data = await resp.json();
+  if (resp.ok) {
+    toast(id ? "账户已更新" : "账户已保存");
+    resetForm();
+    await loadAccounts();
+  } else {
+    toast(data.error || "保存失败");
+  }
+}
+
+async function testAccount() {
+  const id = $("af_id").value;
+  const auth = $("af_auth").value;
+  if (id) {
+    const r = await fetch("/api/mail-accounts/test", {
+      method: "POST", headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({account_id: id}),
+    }).then((x) => x.json());
+    toast(r.message);
+    return;
+  }
+  if (!auth) return toast("请先填写授权码再测试");
+  const body = collectForm();
+  body.auth_code = auth;
+  const r = await fetch("/api/mail-accounts/test", {
+    method: "POST", headers: {"Content-Type": "application/json"},
+    body: JSON.stringify(body),
+  }).then((x) => x.json());
+  toast(r.message);
+}
+
+async function deleteAccount(id) {
+  const resp = await fetch(`/api/mail-accounts/${id}`, {method: "DELETE"});
+  if (resp.ok) {
+    toast("账户已删除");
+    if (String($("af_id").value) === String(id)) resetForm();
+    await loadAccounts();
+  } else {
+    toast("删除失败");
+  }
+}
+
+async function toggleEnabled(id, enabled) {
+  const resp = await fetch(`/api/mail-accounts/${id}`, {
+    method: "PUT", headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({enabled}),
+  });
+  if (resp.ok) {
+    toast(enabled ? "账户已启用" : "账户已停用");
+    await loadAccounts();
+  } else {
+    toast("操作失败");
+  }
+}
+
+$("af_provider").addEventListener("change", () => fillPreset($("af_provider").value));
+$("af_email").addEventListener("input", () => {
+  const key = detectByEmail($("af_email").value);
+  if (key !== "custom") {
+    $("af_provider").value = key;
+    fillPreset(key);
+  }
+});
+$("af_save").addEventListener("click", saveAccount);
+$("af_test").addEventListener("click", testAccount);
+$("af_cancel").addEventListener("click", resetForm);
+
+(async () => {
+  await loadProviders();
+  await loadAccounts();
+})();
 </script>
 {% endblock %}

@@ -190,3 +190,284 @@ select { padding: 6px 10px; border: 1px solid var(--line);
   white-space: pre-wrap; word-break: break-word;
   background: #f8fafc; padding: 8px 10px;
 }
+
+/* ---------- 导航数量角标 ---------- */
+.nav-badge {
+  display: inline-block; min-width: 18px; height: 18px; line-height: 18px;
+  padding: 0 5px; margin-left: 6px; border-radius: 999px;
+  background: var(--primary); color: #fff; font-size: 11px; text-align: center;
+}
+.nav-badge.remind { background: var(--danger); }
+.nav-badge.confirm { background: var(--todo); }
+.nav a.on .nav-badge { background: rgba(255, 255, 255, .28); }
+
+/* ---------- 相对时间标签 ---------- */
+.rel-tag {
+  display: inline-block; margin-left: 8px; padding: 1px 8px;
+  border-radius: 999px; font-size: 12px;
+  color: var(--muted); background: #f1f5f9; white-space: nowrap;
+}
+.rel-tag.overdue { color: #fff; background: var(--danger); }
+
+/* ---------- 日程 / 提醒类型标签 ---------- */
+.kind-tag {
+  display: inline-block; margin-left: 8px; padding: 1px 8px;
+  border-radius: 999px; font-size: 11px; vertical-align: middle;
+  background: #eef2ff; color: var(--primary); white-space: nowrap;
+}
+.kind-tag.reminder { background: #ffedd5; color: #c2410c; }
+
+/* ---------- 看板指标卡片 ---------- */
+.stat-cards {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 14px;
+}
+.stat-card {
+  border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px;
+  display: flex; flex-direction: column; gap: 8px;
+  background: linear-gradient(180deg, #fbfdff, #f6f8fb);
+}
+.stat-label { font-size: 12px; color: var(--muted); }
+.stat-value { font-size: 22px; font-weight: 700; }
+
+/* ---------- SVG 环形图 ---------- */
+.donut-wrap { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+.donut { width: 150px; height: 150px; flex: none; }
+.donut-num { font-size: 22px; font-weight: 700; fill: var(--text); }
+.donut-label { font-size: 11px; fill: var(--muted); }
+.donut-legend { list-style: none; margin: 0; padding: 0;
+  display: flex; flex-direction: column; gap: 8px; font-size: 13px; }
+.donut-legend li { display: flex; align-items: center; gap: 8px; }
+.legend-dot { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+.donut-legend b { margin-left: auto; }
+
+/* ---------- 水平条形图 ---------- */
+.bar-row { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+.bar-name { width: 180px; font-size: 12px; word-break: break-all; flex: none; }
+.bar-track { flex: 1; height: 16px; background: #f1f5f9;
+  border-radius: 999px; overflow: hidden; }
+.bar-fill { display: block; height: 100%;
+  background: linear-gradient(90deg, #3b82f6, #2563eb); border-radius: 999px; }
+.bar-val { width: 32px; text-align: right; font-weight: 700; font-size: 13px; }
+
+/* ---------- 统一空状态 ---------- */
+.empty { text-align: center; padding: 28px 16px; color: var(--muted); }
+.empty-icon { font-size: 34px; color: #cbd5e1; display: block; margin-bottom: 6px; }
+.empty p { margin: 0; font-size: 13px; }
+
+/* ---------- 日历月/周视图 ---------- */
+.cal-toolbar {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 16px; flex-wrap: wrap; margin-bottom: 16px;
+}
+.cal-title-main { margin: 0; font-size: 18px; }
+.cal-nav { display: flex; align-items: center; gap: 8px; }
+.cal-period { font-weight: 700; min-width: 160px; text-align: center; }
+.cal-switch { display: flex; gap: 6px; }
+.cal-switch .btn { min-width: 46px; }
+
+.cal-grid { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.cal-weekhead, .cal-row { display: grid; grid-template-columns: repeat(7, 1fr); }
+.cal-cell-head {
+  text-align: center; font-size: 12px; color: var(--muted);
+  padding: 8px 0; background: #f8fafc; border-bottom: 1px solid var(--line);
+}
+.cal-cell-head:not(:last-child), .cal-cell:not(:last-child) {
+  border-right: 1px solid var(--line);
+}
+.cal-row:not(:last-child) .cal-cell { border-bottom: 1px solid var(--line); }
+.cal-cell {
+  padding: 6px; min-height: 108px;
+  display: flex; flex-direction: column; gap: 4px; background: #fff;
+}
+.cal-grid.week .cal-cell { min-height: 380px; }
+.cal-date { font-size: 13px; font-weight: 700; display: flex; align-items: center; gap: 6px; }
+.cal-cell.other-month { background: #fafbfc; }
+.cal-cell.other-month .cal-date { color: #b6c0cc; }
+.cal-cell.today { background: #f0f6ff; }
+.today-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--primary); }
+
+.cal-events { display: flex; flex-direction: column; gap: 4px; }
+.cal-event {
+  display: flex; gap: 6px; align-items: baseline;
+  font-size: 12px; padding: 3px 6px; border-radius: 6px;
+  border-left: 3px solid var(--primary);
+  background: #f1f6fe; color: var(--text); text-decoration: none;
+}
+.cal-event.reminder { border-left-color: #f97316; background: #fff4ea; }
+.cal-event.fired { border-left-color: #dc2626; }
+.cal-event.done { opacity: .55; }
+.cal-time { font-weight: 700; color: var(--primary); flex: none; }
+.cal-event.reminder .cal-time { color: #ea580c; }
+.cal-ev-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* ---------- 邮件筛选搜索 ---------- */
+.mail-filters {
+  display: flex; gap: 10px; flex-wrap: wrap;
+  align-items: center; margin: 12px 0 4px;
+}
+.filter-search {
+  flex: 1; min-width: 220px; padding: 8px 12px;
+  border: 1px solid var(--line); border-radius: 8px; font-size: 13px;
+}
+.filter-select {
+  padding: 8px 10px; border: 1px solid var(--line);
+  border-radius: 8px; font-size: 13px; background: #fff;
+}
+.filter-search:focus, .filter-select:focus {
+  outline: none; border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, .12);
+}
+
+/* ---------- 批量操作栏 ---------- */
+.batch-bar {
+  display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+  padding: 10px 14px; margin-bottom: 14px;
+  background: #f8fafc; border: 1px solid var(--line); border-radius: 10px;
+}
+.check-all, .confirm-check { display: flex; align-items: center; }
+
+/* ---------- 确认卡片 ---------- */
+.confirm-list { display: flex; flex-direction: column; gap: 12px; }
+.confirm-card {
+  border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px;
+  display: flex; justify-content: space-between; gap: 16px;
+  background: #fff; transition: opacity .18s, transform .18s;
+}
+.confirm-card.removing { opacity: 0; transform: translateX(12px); }
+.confirm-main { display: flex; gap: 14px; flex: 1; min-width: 0; }
+.confirm-info { flex: 1; min-width: 0; }
+.confirm-head {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 8px; flex-wrap: wrap;
+}
+.confirm-tool {
+  font-weight: 700; padding: 3px 10px; border-radius: 999px;
+  background: #eef2ff; color: #4338ca;
+}
+.confirm-meta { font-size: 12px; }
+.confirm-fields { margin: 0; display: flex; flex-direction: column; gap: 6px; }
+.field-row { display: flex; gap: 12px; font-size: 13px; }
+.field-row dt { width: 110px; flex: none; color: var(--muted); }
+.field-row dd { margin: 0; min-width: 0; word-break: break-word; }
+.raw-args { font-size: 12px; margin-top: 6px; }
+.confirm-actions { display: flex; flex-direction: column; gap: 8px; flex: none; }
+
+/* ---------- 待办分组 ---------- */
+.todo-group { margin-bottom: 18px; }
+.todo-group-title {
+  display: flex; align-items: center; gap: 10px;
+  font-size: 14px; margin: 0 0 8px;
+}
+.group-badge { padding: 3px 12px; border-radius: 999px; font-weight: 700; }
+.group-badge.overdue { background: #fee2e2; color: #b91c1c; }
+.group-badge.today { background: #ffedd5; color: #c2410c; }
+.group-badge.upcoming { background: #dbeafe; color: #1d4ed8; }
+.group-badge.nodate { background: #f1f5f9; color: #475569; }
+
+/* ---------- 按钮 loading 与禁用 ---------- */
+.btn.loading { opacity: .75; cursor: wait; }
+.btn:disabled { cursor: not-allowed; opacity: .6; }
+
+/* ---------- 确认执行结果反馈条 ---------- */
+.confirm-card.result { display: block; }
+.feedback { display: flex; align-items: flex-start; gap: 14px; }
+.fb-icon {
+  flex: none; width: 34px; height: 34px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700; color: #fff;
+}
+.level-ok .fb-icon { background: #16a34a; }
+.level-warn .fb-icon { background: #f97316; }
+.level-reject .fb-icon { background: #64748b; }
+.fb-body { flex: 1; min-width: 0; }
+.fb-head { font-weight: 700; margin-bottom: 6px; }
+.fb-line { display: flex; gap: 10px; font-size: 13px; padding: 2px 0; }
+.fb-label { width: 90px; flex: none; color: var(--muted); }
+.fb-value { word-break: break-word; min-width: 0; }
+.fb-close { flex: none; }
+
+/* ---------- 返回条 ---------- */
+.back-bar { margin-bottom: 14px; display: flex; gap: 10px; flex-wrap: wrap; }
+
+/* ---------- 邮箱账户管理 ---------- */
+.account-list { display: flex; flex-direction: column; gap: 12px; margin-bottom: 22px; }
+.account-card {
+  border: 1px solid var(--line); border-radius: 10px;
+  padding: 14px 16px; background: var(--panel);
+}
+.ac-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+.ac-switch { font-size: 13px; font-weight: 400; display: flex; align-items: center; gap: 7px; }
+.ac-line { font-size: 13px; padding: 2px 0; word-break: break-all; }
+.ac-actions { display: flex; gap: 10px; margin-top: 10px; }
+
+.account-form {
+  border: 1px solid var(--line); border-radius: 10px;
+  padding: 18px; background: var(--panel);
+}
+.adv-box {
+  border: 1px dashed var(--line); border-radius: 8px;
+  padding: 12px 14px; margin: 6px 0 16px;
+}
+.adv-box summary { cursor: pointer; font-size: 13px; font-weight: 600; color: var(--muted); }
+.inline-check { display: inline-flex; align-items: center; gap: 6px; font-weight: 400; font-size: 13px; }
+.form-row:has(.inline-check) { flex-direction: row; align-items: center; flex-wrap: wrap; gap: 10px; }
+.form-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 8px; }
+
+/* ---------- 首页邮件分板块 ---------- */
+.mail-section {
+  border: 1px solid var(--line); border-radius: 12px;
+  padding: 16px 18px; margin-bottom: 18px; background: var(--panel);
+}
+.section-head {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 12px; flex-wrap: wrap; margin-bottom: 14px;
+}
+.section-title {
+  display: flex; align-items: center; gap: 10px;
+  flex-wrap: wrap; font-size: 14px;
+}
+.provider-tag {
+  padding: 3px 11px; border-radius: 999px;
+  font-size: 12px; font-weight: 700;
+  background: #eef2ff; color: #4338ca;
+}
+.provider-tag.qq { background: #dbeafe; color: #1d4ed8; }
+.provider-tag.163, .provider-tag.126 { background: #fee2e2; color: #b91c1c; }
+.provider-tag.gmail { background: #fef3c7; color: #b45309; }
+.provider-tag.outlook { background: #dbeafe; color: #1e40af; }
+.provider-tag.aliyun { background: #dcfce7; color: #15803d; }
+.provider-tag.demo { background: #f1f5f9; color: #475569; }
+
+/* ---------- Agent 实时过程时间线 ---------- */
+.timeline { max-height: 430px; overflow-y: auto; padding: 4px 6px; }
+.tl-node { position: relative; display: flex; gap: 12px; padding: 10px 6px 10px 2px; }
+.tl-node::before {
+  content: ""; position: absolute; left: 14px; top: 28px;
+  bottom: -4px; width: 2px; background: var(--line);
+}
+.tl-node:last-child::before { display: none; }
+.tl-dot {
+  flex: none; width: 26px; height: 26px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 700; color: #fff; z-index: 1;
+}
+.tl-node.ok .tl-dot { background: #2563eb; }
+.tl-node.error .tl-dot { background: #dc2626; }
+.tl-node.note .tl-dot { background: #64748b; }
+.tl-body { flex: 1; min-width: 0; }
+.tl-head {
+  font-weight: 600; font-size: 13px; display: flex;
+  justify-content: space-between; gap: 10px; flex-wrap: wrap;
+}
+.tl-time { font-weight: 400; font-size: 12px; }
+.tl-result {
+  font-size: 12px; color: var(--muted);
+  margin-top: 5px; word-break: break-word;
+}
+.tl-detail { margin-top: 6px; }
+.tl-detail pre {
+  background: #f8fafc; border: 1px solid var(--line); border-radius: 8px;
+  padding: 10px; font-size: 12px; overflow-x: auto; white-space: pre-wrap;
+}
+.process-actions { margin-top: 10px; }

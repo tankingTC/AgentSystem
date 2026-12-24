@@ -19,7 +19,7 @@
         {% else %}<span class="badge pending">已到点</span>{% endif %}
       </td>
       <td>{{ r.title }}</td>
-      <td class="mono">{{ r.reminder }}</td>
+      <td>{{ r.reminder|dt }}</td>
       <td>
         {% if r.email_id %}<a class="link" href="/emails/{{ r.email_id }}">邮件 {{ r.email_id }}</a>
         {% else %}—{% endif %}
@@ -29,7 +29,7 @@
     {% endfor %}
     </tbody>
   </table>
-  {% else %}<p class="muted">暂无到点提醒。</p>{% endif %}
+  {% else %}<div class="empty"><span class="empty-icon">◔</span><p>暂无到点提醒</p></div>{% endif %}
 </div>
 
 <div class="panel">
@@ -41,8 +41,8 @@
     {% for t in data.overdue_todos %}
     <tr>
       <td>{{ t.task }}</td>
-      <td class="mono">{{ t.deadline_iso }}</td>
-      <td><span class="badge failed">逾期 · {{ t.status }}</span></td>
+      <td>{{ t.deadline_iso|dt }}</td>
+      <td><span class="badge failed">逾期 · {{ t.status|zh_todo }}</span></td>
       <td>
         {% if t.email_id %}<a class="link" href="/emails/{{ t.email_id }}">{{ t.subject or ("邮件 "~t.email_id) }}</a>
         {% else %}—{% endif %}
@@ -51,7 +51,7 @@
     {% endfor %}
     </tbody>
   </table>
-  {% else %}<p class="muted">没有逾期的待办。</p>{% endif %}
+  {% else %}<div class="empty"><span class="empty-icon">☰</span><p>没有逾期的待办</p></div>{% endif %}
 </div>
 
 <div class="panel">
@@ -63,7 +63,7 @@
     {% for r in data.waiting %}
     <tr>
       <td>{{ r.title }}</td>
-      <td class="mono">{{ r.reminder }}</td>
+      <td>{{ r.reminder|dt }}</td>
       <td>
         {% if r.email_id %}<a class="link" href="/emails/{{ r.email_id }}">邮件 {{ r.email_id }}</a>
         {% else %}—{% endif %}
@@ -72,7 +72,7 @@
     {% endfor %}
     </tbody>
   </table>
-  {% else %}<p class="muted">暂无等待中的提醒。</p>{% endif %}
+  {% else %}<div class="empty"><span class="empty-icon">◷</span><p>暂无等待中的提醒</p></div>{% endif %}
 </div>
 
 <div class="panel">
@@ -84,13 +84,13 @@
     {% for r in data.done %}
     <tr>
       <td>{{ r.title }}</td>
-      <td class="mono">{{ r.reminder }}</td>
-      <td class="mono">{{ r.fired_at or "—" }}</td>
+      <td>{{ r.reminder|dt }}</td>
+      <td>{{ r.fired_at|dt if r.fired_at else "—" }}</td>
     </tr>
     {% endfor %}
     </tbody>
   </table>
-  {% else %}<p class="muted">暂无已完成的提醒。</p>{% endif %}
+  {% else %}<div class="empty"><span class="empty-icon">✓</span><p>暂无已完成的提醒</p></div>{% endif %}
 </div>
 
 <script>

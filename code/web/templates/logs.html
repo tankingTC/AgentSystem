@@ -23,6 +23,8 @@
       <td>{% if l.success %}<span class="badge done">成功</span>
         {% else %}<span class="badge failed">失败</span>{% endif %}</td>
     </tr>
+    {% else %}
+    <tr><td colspan="6"><div class="empty"><span class="empty-icon">▤</span><p>暂无执行日志，运行智能处理后将在此记录完整链路</p></div></td></tr>
     {% endfor %}
     </tbody>
   </table>

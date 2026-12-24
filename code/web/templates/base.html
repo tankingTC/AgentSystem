@@ -11,10 +11,10 @@
   <div class="brand">邮件智能处理与待办任务管理系统</div>
   <nav class="nav">
     <a href="/" class="{{ 'on' if active=='emails' }}">邮件</a>
-    <a href="/todos" class="{{ 'on' if active=='todos' }}">待办</a>
+    <a href="/todos" class="{{ 'on' if active=='todos' }}">待办<span class="nav-badge" id="nav-todo"></span></a>
     <a href="/calendar" class="{{ 'on' if active=='calendar' }}">日程</a>
-    <a href="/reminders" class="{{ 'on' if active=='reminders' }}">提醒</a>
-    <a href="/confirms" class="{{ 'on' if active=='confirms' }}">确认中心</a>
+    <a href="/reminders" class="{{ 'on' if active=='reminders' }}">提醒<span class="nav-badge remind" id="nav-reminder"></span></a>
+    <a href="/confirms" class="{{ 'on' if active=='confirms' }}">确认中心<span class="nav-badge confirm" id="nav-confirm"></span></a>
     <a href="/logs" class="{{ 'on' if active=='logs' }}">执行日志</a>
     <a href="/dashboard" class="{{ 'on' if active=='dashboard' }}">看板</a>
     <a href="/settings" class="{{ 'on' if active=='settings' }}">设置</a>

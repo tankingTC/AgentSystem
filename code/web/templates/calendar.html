@@ -1,7 +1,49 @@
 {% extends "base.html" %}
 {% block content %}
 <div class="panel">
-  <h2>日程与提醒</h2>
+  <div class="cal-toolbar">
+    <h2 class="cal-title-main">日程与提醒</h2>
+    <div class="cal-nav">
+      <a class="btn ghost sm" href="/calendar?view={{ cal.view }}&date={{ cal.prev_iso }}">‹</a>
+      <span class="cal-period">{{ cal.title }}</span>
+      <a class="btn ghost sm" href="/calendar?view={{ cal.view }}&date={{ cal.next_iso }}">›</a>
+      <a class="btn ghost sm" href="/calendar?view={{ cal.view }}">今天</a>
+    </div>
+    <div class="cal-switch">
+      <a class="btn sm{% if cal.view != 'month' %} ghost{% endif %}"
+         href="/calendar?view=month&date={{ cal.anchor_iso }}">月</a>
+      <a class="btn sm{% if cal.view != 'week' %} ghost{% endif %}"
+         href="/calendar?view=week&date={{ cal.anchor_iso }}">周</a>
+    </div>
+  </div>
+
+  <div class="cal-grid {{ cal.view }}">
+    <div class="cal-weekhead">
+      {% for w in cal.weekdays %}<div class="cal-cell-head">{{ w }}</div>{% endfor %}
+    </div>
+    {% for week in cal.weeks %}
+    <div class="cal-row">
+      {% for cell in week %}
+      <div class="cal-cell{% if not cell.in_month %} other-month{% endif %}{% if cell.is_today %} today{% endif %}">
+        <div class="cal-date">{{ cell.day_num }}{% if cell.is_today %}<span class="today-dot"></span>{% endif %}</div>
+        <div class="cal-events">
+          {% for ev in cell.events %}
+          <a class="cal-event {{ ev.kind }} {{ ev.remind_status }}"
+             title="{{ ev.title }}"{% if ev.email_id %} href="/emails/{{ ev.email_id }}"{% endif %}>
+            {% if ev.hm %}<span class="cal-time">{{ ev.hm }}</span>{% endif %}
+            <span class="cal-ev-title">{{ ev.title }}</span>
+          </a>
+          {% endfor %}
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    {% endfor %}
+  </div>
+</div>
+
+<div class="panel">
+  <h3>全部日程（明细，共 {{ events|length }} 项）</h3>
   {% if events %}
   <table>
     <thead><tr><th>标题</th><th>开始时间</th><th>结束时间</th>
@@ -9,10 +51,12 @@
     <tbody>
     {% for e in events %}
     <tr>
-      <td>{{ e.title }}</td>
-      <td class="mono">{{ e.start_time }}</td>
-      <td class="mono">{{ e.end_time or "—" }}</td>
-      <td class="mono">{{ e.reminder or "—" }}</td>
+      <td>{{ e.title }}
+        <span class="kind-tag {{ e.kind }}">{{ e.kind|zh_kind }}</span>
+      </td>
+      <td>{{ e.start_time|dt }}</td>
+      <td>{{ e.end_time|dt if e.end_time else "—" }}</td>
+      <td>{{ e.reminder|dt if e.reminder else "—" }}</td>
       <td>
         {% if e.email_id %}<a class="link" href="/emails/{{ e.email_id }}">邮件 {{ e.email_id }}</a>
         {% else %}—{% endif %}
@@ -21,6 +65,8 @@
     {% endfor %}
     </tbody>
   </table>
-  {% else %}<p class="muted">暂无日程，会议类邮件确认后会在此生成。</p>{% endif %}
+  {% else %}
+  <div class="empty"><span class="empty-icon">◷</span><p>暂无日程，会议类邮件确认后会在此生成</p></div>
+  {% endif %}
 </div>
 {% endblock %}

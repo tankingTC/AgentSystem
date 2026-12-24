@@ -64,6 +64,16 @@ def execute(sql: str, params: Iterable[Any] = ()) -> None:
         conn.commit()
 
 
+# 日志事件钩子：上层（事件总线）注册后，每次写日志都会收到同一份事件，
+# 使底层 database 无需反向依赖具体的推送实现。
+_log_hooks: list = []
+
+
+def register_log_hook(fn) -> None:
+    if fn not in _log_hooks:
+        _log_hooks.append(fn)
+
+
 def log(
     email_id: int | None,
     node: str,
@@ -73,7 +83,7 @@ def log(
     operator: str | None = None,
     success: bool = True,
 ) -> None:
-    """写入智能体执行日志（对应 agent_logs 表）。"""
+    """写入智能体执行日志（对应 agent_logs 表），并广播给已注册钩子。"""
     def _dump(v: Any) -> str | None:
         if v is None:
             return None
@@ -81,12 +91,25 @@ def log(
             return v
         return json.dumps(v, ensure_ascii=False)
 
+    arg_s, res_s = _dump(arguments), _dump(result)
     with get_conn() as conn:
-        conn.execute(
+        cur = conn.execute(
             """INSERT INTO agent_logs
                (email_id, node, action, arguments, result, operator, success)
                VALUES (?, ?, ?, ?, ?, ?, ?)""",
-            [email_id, node, action, _dump(arguments), _dump(result),
+            [email_id, node, action, arg_s, res_s,
              operator, 1 if success else 0],
         )
         conn.commit()
+        log_id = cur.lastrowid
+        ts = conn.execute(
+            "SELECT ts FROM agent_logs WHERE id=?", [log_id]).fetchone()[0]
+
+    event = {"id": log_id, "email_id": email_id, "ts": ts, "node": node,
+             "action": action, "arguments": arg_s, "result": res_s,
+             "operator": operator, "success": bool(success)}
+    for hook in list(_log_hooks):
+        try:
+            hook(event)
+        except Exception:  # 钩子失败不影响主流程与日志
+            pass

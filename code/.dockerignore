@@ -3,4 +3,5 @@ __pycache__/
 db/*.db
 .env
 *.txt
+!requirements.txt
 .pytest_cache/

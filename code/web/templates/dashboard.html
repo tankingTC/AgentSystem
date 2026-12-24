@@ -1,43 +1,97 @@
 {% extends "base.html" %}
 {% block content %}
+
+{% set INTENT_COLOR = {'notice':'#0ea5e9','todo':'#f97316','meeting':'#7c3aed','general':'#64748b'} %}
+{% set STATUS_COLOR = {'done':'#16a34a','waiting_confirm':'#f97316','received':'#64748b','processing':'#2563eb','processed':'#2563eb'} %}
+{% set PALETTE = ['#2563eb','#0ea5e9','#7c3aed','#f97316','#16a34a','#64748b'] %}
+
+{% macro donut(items, colormap, total, center_label) %}
+{% if items %}
+{% set r = 52 %}{% set circ = 2 * 3.14159265 * r %}
+<div class="donut-wrap">
+<svg viewBox="0 0 140 140" class="donut">
+  <circle cx="70" cy="70" r="{{ r }}" fill="none" stroke="#eef2f7" stroke-width="16"/>
+  {% set ns = namespace(acc=0) %}
+  {% for it in items %}
+  {% set frac = it.n / total %}
+  {% set key = it.status or it.intent %}
+  <circle cx="70" cy="70" r="{{ r }}" fill="none"
+    stroke="{{ colormap.get(key, PALETTE[loop.index0]) }}"
+    stroke-width="16"
+    stroke-dasharray="{{ (frac*circ)|round(2) }} {{ circ }}"
+    stroke-dashoffset="{{ (-ns.acc)|round(2) }}"
+    transform="rotate(-90 70 70)"/>
+  {% set ns.acc = ns.acc + frac*circ %}
+  {% endfor %}
+  <text x="70" y="68" text-anchor="middle" class="donut-num">{{ total }}</text>
+  <text x="70" y="86" text-anchor="middle" class="donut-label">{{ center_label }}</text>
+</svg>
+<ul class="donut-legend">
+  {% for it in items %}
+  {% set key = it.status or it.intent %}
+  <li><span class="legend-dot" style="background:{{ colormap.get(key, PALETTE[loop.index0]) }}"></span>
+    {% if it.status %}{{ it.status|zh_email }}{% else %}{{ it.intent|zh_intent }}{% endif %}
+    <b>{{ it.n }}</b></li>
+  {% endfor %}
+</ul>
+</div>
+{% else %}
+<div class="empty"><span class="empty-icon">◔</span><p>暂无分布数据</p></div>
+{% endif %}
+{% endmacro %}
+
 <div class="panel">
   <h2>系统可观测看板</h2>
-  <div class="grid2">
-    <p>模型调用次数：<b>{{ s.calls }}</b></p>
-    <p>工具调用成功率：<b>{{ s.tool_success_rate }}</b></p>
-    <p>输入 token：<b>{{ s.prompt_tokens }}</b></p>
-    <p>输出 token：<b>{{ s.completion_tokens }}</b></p>
-    <p>累计成本（元）：<b>{{ s.total_cost }}</b></p>
-    <p>平均延迟（秒）：<b>{{ s.avg_latency }}</b></p>
+  <div class="stat-cards">
+    <div class="stat-card"><span class="stat-label">模型调用次数</span><span class="stat-value">{{ s.calls }}</span></div>
+    <div class="stat-card"><span class="stat-label">工具调用成功率</span><span class="stat-value">{{ '%.1f'|format(s.tool_success_rate*100) }}%</span></div>
+    <div class="stat-card"><span class="stat-label">输入 Token</span><span class="stat-value">{{ s.prompt_tokens }}</span></div>
+    <div class="stat-card"><span class="stat-label">输出 Token</span><span class="stat-value">{{ s.completion_tokens }}</span></div>
+    <div class="stat-card"><span class="stat-label">累计成本（元）</span><span class="stat-value">{{ s.total_cost }}</span></div>
+    <div class="stat-card"><span class="stat-label">平均延迟（秒）</span><span class="stat-value">{{ s.avg_latency }}</span></div>
   </div>
 </div>
 
 <div class="grid2">
   <div class="panel">
-    <h3>邮件状态分布</h3>
-    <table><thead><tr><th>状态</th><th>数量</th></tr></thead><tbody>
-      {% for r in s.mail_status %}
-      <tr><td><span class="badge {{ r.status }}">{{ r.status }}</span></td>
-        <td>{{ r.n }}</td></tr>
-      {% endfor %}
-    </tbody></table>
+    <h3>邮件处理状态分布</h3>
+    {% set mail_total = s.mail_status|map(attribute='n')|sum %}
+    {{ donut(s.mail_status, STATUS_COLOR, mail_total, '邮件') }}
   </div>
   <div class="panel">
-    <h3>工具调用分布</h3>
-    <table><thead><tr><th>工具</th><th>次数</th></tr></thead><tbody>
-      {% for r in s.tool_dist %}
-      <tr><td>{{ r.action }}</td><td>{{ r.n }}</td></tr>
-      {% endfor %}
-    </tbody></table>
+    <h3>意图分类分布</h3>
+    {% set intent_total = s.intent_dist|map(attribute='n')|sum %}
+    {{ donut(s.intent_dist, INTENT_COLOR, intent_total, '邮件') }}
   </div>
 </div>
 
 <div class="panel">
+  <h3>工具调用分布</h3>
+  {% if s.tool_dist %}
+  {% set maxn = s.tool_dist|map(attribute='n')|max %}
+  {% for t in s.tool_dist %}
+  <div class="bar-row">
+    <span class="bar-name">{{ t.action }}</span>
+    <span class="bar-track"><span class="bar-fill" style="width:{{ (t.n/maxn*100)|round }}%"></span></span>
+    <span class="bar-val">{{ t.n }}</span>
+  </div>
+  {% endfor %}
+  {% else %}
+  <div class="empty"><span class="empty-icon">◔</span><p>暂无工具调用数据</p></div>
+  {% endif %}
+</div>
+
+<div class="panel">
   <h3>按模型成本</h3>
-  <table><thead><tr><th>模型</th><th>调用数</th><th>成本</th></tr></thead><tbody>
+  {% if s.by_model %}
+  <table><thead><tr><th>模型</th><th>调用数</th><th>成本（元）</th></tr></thead><tbody>
     {% for r in s.by_model %}
     <tr><td>{{ r.model }}</td><td>{{ r.n }}</td><td>{{ r.cost }}</td></tr>
     {% endfor %}
   </tbody></table>
+  {% else %}
+  <div class="empty"><span class="empty-icon">◔</span><p>暂无模型成本数据，离线模式下不产生 Token 费用</p></div>
+  {% endif %}
 </div>
+
 {% endblock %}
