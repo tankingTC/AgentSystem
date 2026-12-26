@@ -127,8 +127,8 @@ uv run --directory experiments python judge_eval.py
 | 工具调用成功率 | 不适用 | 1.0000 |
 
 消融实验（`ablation_results.json`，每个变体 3 次，均值±标准差）量化去工具、
-去 RAG、去反思的能力差异。原 `experiments/evaluate.py` 与 `figures/` 为早期
-MOCK，保留作对照，论文第 6 章引用 `figures/real/` 真实结果。
+去 RAG、去反思的能力差异。早期 MOCK 评估脚本与图已移出本仓库，当前实验链路与
+论文第 6 章统一引用 `evaluate_real.py` 与 `figures/real/` 的真实结果。
 
 ## 七、Docker 部署
 
